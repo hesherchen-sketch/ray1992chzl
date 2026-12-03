@@ -1,0 +1,201 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261202",
+  "next_day": "20261203",
+  "generated_at": "2026-12-02T22:00:30+08:00",
+  "n_total": 85,
+  "n_candidates": 10,
+  "candidates": [
+    {
+      "ts_code": "002281.SZ",
+      "name": "光迅科技",
+      "industry": "通信设备",
+      "theme": "阿里巴巴概念、量子科技、超节点概念",
+      "limit_times": 4,
+      "fd_amount_yi": 4.23,
+      "pct_chg": 10.0,
+      "first_time": "94327",
+      "open_times": 1,
+      "float_mv_yi": 910.8,
+      "prob_yizi": 32.0,
+      "prob_up": 43.7,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=4.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000158.SZ",
+      "name": "常山北明",
+      "industry": "IT服务Ⅱ",
+      "theme": "华为鸿蒙、华为盘古、ERP概念",
+      "limit_times": 5,
+      "fd_amount_yi": 12.75,
+      "pct_chg": 10.01,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 323.4,
+      "prob_yizi": 31.0,
+      "prob_up": 47.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=5 (一字率20%)",
+        "封单=12.7亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002261.SZ",
+      "name": "拓维信息",
+      "industry": "软件开发",
+      "theme": "托育服务",
+      "limit_times": 5,
+      "fd_amount_yi": 4.59,
+      "pct_chg": 10.0,
+      "first_time": "112700",
+      "open_times": 0,
+      "float_mv_yi": 351.9,
+      "prob_yizi": 31.0,
+      "prob_up": 47.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=5 (一字率20%)",
+        "封单=4.6亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000716.SZ",
+      "name": "黑芝麻",
+      "industry": "休闲食品",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.3,
+      "pct_chg": 10.08,
+      "first_time": "92500",
+      "open_times": 4,
+      "float_mv_yi": 49.2,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.3亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603608.SH",
+      "name": "天创股份",
+      "industry": "服装家纺",
+      "theme": "C2M概念",
+      "limit_times": 4,
+      "fd_amount_yi": 1.43,
+      "pct_chg": 9.99,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 83.7,
+      "prob_yizi": 21.7,
+      "prob_up": 38.1,
+      "rank": "关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=1.4亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "000544.SZ",
+      "name": "中原环保",
+      "industry": "环境治理",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 4.14,
+      "pct_chg": 10.01,
+      "first_time": "93018",
+      "open_times": 4,
+      "float_mv_yi": 78.2,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=4.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000034.SZ",
+      "name": "神州数码",
+      "industry": "IT服务Ⅱ",
+      "theme": "甲骨文概念",
+      "limit_times": 1,
+      "fd_amount_yi": 4.7,
+      "pct_chg": 10.0,
+      "first_time": "93009",
+      "open_times": 0,
+      "float_mv_yi": 222.2,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=4.7亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002642.SZ",
+      "name": "荣联科技",
+      "industry": "IT服务Ⅱ",
+      "theme": "超聚变、甲骨文概念、星闪概念",
+      "limit_times": 1,
+      "fd_amount_yi": 3.19,
+      "pct_chg": 9.99,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 75.8,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "600410.SH",
+      "name": "华胜天成",
+      "industry": "IT服务Ⅱ",
+      "theme": "超聚变",
+      "limit_times": 1,
+      "fd_amount_yi": 3.93,
+      "pct_chg": 10.0,
+      "first_time": "131227",
+      "open_times": 0,
+      "float_mv_yi": 287.1,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.9亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "600839.SH",
+      "name": "四川长虹",
+      "industry": "黑色家电",
+      "theme": "血氧仪",
+      "limit_times": 1,
+      "fd_amount_yi": 3.11,
+      "pct_chg": 9.97,
+      "first_time": "100427",
+      "open_times": 0,
+      "float_mv_yi": 351.2,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.1亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停85只，筛出 10 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}
