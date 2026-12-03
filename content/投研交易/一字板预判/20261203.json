@@ -1,0 +1,163 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261203",
+  "next_day": "20261204",
+  "generated_at": "2026-12-03T22:00:29+08:00",
+  "n_total": 88,
+  "n_candidates": 8,
+  "candidates": [
+    {
+      "ts_code": "000158.SZ",
+      "name": "常山北明",
+      "industry": "IT服务Ⅱ",
+      "theme": "华为鸿蒙、华为盘古、ERP概念",
+      "limit_times": 6,
+      "fd_amount_yi": 6.68,
+      "pct_chg": 9.99,
+      "first_time": "92500",
+      "open_times": 1,
+      "float_mv_yi": 355.7,
+      "prob_yizi": 31.0,
+      "prob_up": 47.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=6 (一字率20%)",
+        "封单=6.7亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000525.SZ",
+      "name": "红太阳",
+      "industry": "农化制品",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.8,
+      "pct_chg": 10.04,
+      "first_time": "95721",
+      "open_times": 0,
+      "float_mv_yi": 63.4,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.8亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "002767.SZ",
+      "name": "先锋电子",
+      "industry": "通用设备",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 3.35,
+      "pct_chg": 9.98,
+      "first_time": "93151",
+      "open_times": 3,
+      "float_mv_yi": 21.4,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=3.4亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002642.SZ",
+      "name": "荣联科技",
+      "industry": "IT服务Ⅱ",
+      "theme": "超聚变、甲骨文概念、星闪概念",
+      "limit_times": 2,
+      "fd_amount_yi": 2.46,
+      "pct_chg": 10.04,
+      "first_time": "93221",
+      "open_times": 0,
+      "float_mv_yi": 83.4,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.5亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "002131.SZ",
+      "name": "利欧股份",
+      "industry": "通用设备",
+      "theme": "MCP概念、AI营销",
+      "limit_times": 1,
+      "fd_amount_yi": 3.2,
+      "pct_chg": 10.0,
+      "first_time": "93733",
+      "open_times": 1,
+      "float_mv_yi": 257.6,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002226.SZ",
+      "name": "江南化工",
+      "industry": "化学制品",
+      "theme": "民爆概念、中吉乌铁路概念",
+      "limit_times": 1,
+      "fd_amount_yi": 8.93,
+      "pct_chg": 10.06,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 179.6,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=8.9亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002246.SZ",
+      "name": "北化股份",
+      "industry": "化学制品",
+      "theme": "核污染概念",
+      "limit_times": 1,
+      "fd_amount_yi": 5.88,
+      "pct_chg": 10.0,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 135.8,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=5.9亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "600378.SH",
+      "name": "昊华科技",
+      "industry": "化学制品",
+      "theme": "页岩气、长鑫存储概念、锂电池材料",
+      "limit_times": 1,
+      "fd_amount_yi": 4.66,
+      "pct_chg": 9.99,
+      "first_time": "92501",
+      "open_times": 0,
+      "float_mv_yi": 377.8,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=4.7亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停88只，筛出 8 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}
