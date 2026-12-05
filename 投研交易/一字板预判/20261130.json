@@ -1,0 +1,486 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261130",
+  "next_day": "20261201",
+  "generated_at": "2026-11-30T22:00:30+08:00",
+  "n_total": 226,
+  "n_candidates": 25,
+  "candidates": [
+    {
+      "ts_code": "000158.SZ",
+      "name": "常山北明",
+      "industry": "IT服务Ⅱ",
+      "theme": "华为鸿蒙、华为盘古、ERP概念",
+      "limit_times": 3,
+      "fd_amount_yi": 17.81,
+      "pct_chg": 10.02,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 267.2,
+      "prob_yizi": 36.0,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=17.8亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002261.SZ",
+      "name": "拓维信息",
+      "industry": "软件开发",
+      "theme": "托育服务",
+      "limit_times": 3,
+      "fd_amount_yi": 9.12,
+      "pct_chg": 10.02,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 290.8,
+      "prob_yizi": 36.0,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=9.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002197.SZ",
+      "name": "证通电子",
+      "industry": "计算机设",
+      "theme": "数字水印、垃圾分类",
+      "limit_times": 4,
+      "fd_amount_yi": 7.21,
+      "pct_chg": 10.05,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 45.6,
+      "prob_yizi": 32.0,
+      "prob_up": 43.7,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=7.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000889.SZ",
+      "name": "中嘉博创",
+      "industry": "通信服务",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 1.73,
+      "pct_chg": 10.0,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 41.1,
+      "prob_yizi": 30.2,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.7亿 (一字率21%)"
+      ]
+    },
+    {
+      "ts_code": "002081.SZ",
+      "name": "金 螳 螂",
+      "industry": "装修装饰",
+      "theme": "长江存储概念、长三角一体化、装配式建筑",
+      "limit_times": 3,
+      "fd_amount_yi": 1.27,
+      "pct_chg": 9.96,
+      "first_time": "93942",
+      "open_times": 2,
+      "float_mv_yi": 140.6,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.3亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "002298.SZ",
+      "name": "中电鑫龙",
+      "industry": "电网设备",
+      "theme": "电力物联网、时空大数据、无线充电",
+      "limit_times": 3,
+      "fd_amount_yi": 0.9,
+      "pct_chg": 10.05,
+      "first_time": "93236",
+      "open_times": 2,
+      "float_mv_yi": 56.8,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.9亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "002565.SZ",
+      "name": "顺灏股份",
+      "industry": "包装印刷",
+      "theme": "电子烟、工业大麻",
+      "limit_times": 3,
+      "fd_amount_yi": 0.46,
+      "pct_chg": 10.03,
+      "first_time": "95936",
+      "open_times": 3,
+      "float_mv_yi": 108.1,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.5亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "600520.SH",
+      "name": "三佳科技",
+      "industry": "半导体",
+      "theme": "科技重组预期概念",
+      "limit_times": 3,
+      "fd_amount_yi": 1.29,
+      "pct_chg": 10.01,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 38.5,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.3亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "603051.SH",
+      "name": "鹿山新材",
+      "industry": "化学制品",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.35,
+      "pct_chg": 10.02,
+      "first_time": "93059",
+      "open_times": 1,
+      "float_mv_yi": 42.6,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.3亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603373.SH",
+      "name": "安邦护卫",
+      "industry": "专业服务",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.53,
+      "pct_chg": 10.01,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 25.2,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.5亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603386.SH",
+      "name": "骏亚科技",
+      "industry": "元件",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 1.02,
+      "pct_chg": 10.02,
+      "first_time": "93003",
+      "open_times": 0,
+      "float_mv_yi": 57.3,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.0亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "603030.SH",
+      "name": "全筑股份",
+      "industry": "装修装饰",
+      "theme": "",
+      "limit_times": 5,
+      "fd_amount_yi": 1.55,
+      "pct_chg": 10.13,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 45.8,
+      "prob_yizi": 25.2,
+      "prob_up": 42.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=5 (一字率20%)",
+        "封单=1.5亿 (一字率21%)"
+      ]
+    },
+    {
+      "ts_code": "002281.SZ",
+      "name": "光迅科技",
+      "industry": "通信设备",
+      "theme": "阿里巴巴概念、量子科技、超节点概念",
+      "limit_times": 2,
+      "fd_amount_yi": 3.61,
+      "pct_chg": 10.01,
+      "first_time": "93245",
+      "open_times": 3,
+      "float_mv_yi": 752.7,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=3.6亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002344.SZ",
+      "name": "海宁皮城",
+      "industry": "一般零售",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 4.66,
+      "pct_chg": 10.0,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 52.2,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=4.7亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002384.SZ",
+      "name": "东山精密",
+      "industry": "元件",
+      "theme": "同花顺果指数",
+      "limit_times": 2,
+      "fd_amount_yi": 4.14,
+      "pct_chg": 10.0,
+      "first_time": "140524",
+      "open_times": 0,
+      "float_mv_yi": 1216.5,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=4.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "300339.SZ",
+      "name": "润和软件",
+      "industry": "IT服务Ⅱ",
+      "theme": "MLOps概念",
+      "limit_times": 2,
+      "fd_amount_yi": 3.71,
+      "pct_chg": 20.01,
+      "first_time": "111330",
+      "open_times": 0,
+      "float_mv_yi": 323.8,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=3.7亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "600410.SH",
+      "name": "华胜天成",
+      "industry": "IT服务Ⅱ",
+      "theme": "超聚变",
+      "limit_times": 2,
+      "fd_amount_yi": 7.87,
+      "pct_chg": 10.0,
+      "first_time": "92502",
+      "open_times": 0,
+      "float_mv_yi": 252.1,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=7.9亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "603986.SH",
+      "name": "兆易创新",
+      "industry": "半导体",
+      "theme": "自主可控、科技重组预期概念、模拟芯片",
+      "limit_times": 2,
+      "fd_amount_yi": 4.38,
+      "pct_chg": 10.0,
+      "first_time": "130136",
+      "open_times": 3,
+      "float_mv_yi": 1603.5,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=4.4亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002708.SZ",
+      "name": "光洋股份",
+      "industry": "汽车零部件",
+      "theme": "飞行汽车(eVTOL)、风电、长安汽车概念",
+      "limit_times": 2,
+      "fd_amount_yi": 2.45,
+      "pct_chg": 10.0,
+      "first_time": "93057",
+      "open_times": 1,
+      "float_mv_yi": 151.4,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.5亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "002916.SZ",
+      "name": "深南电路",
+      "industry": "元件",
+      "theme": "沪深300样本股、大基金持股、国家大基金持股",
+      "limit_times": 2,
+      "fd_amount_yi": 2.15,
+      "pct_chg": 10.0,
+      "first_time": "130045",
+      "open_times": 8,
+      "float_mv_yi": 1644.9,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.2亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "300047.SZ",
+      "name": "天源迪科",
+      "industry": "软件开发",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 2.45,
+      "pct_chg": 20.0,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 60.6,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.4亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "301316.SZ",
+      "name": "慧博云通",
+      "industry": "IT服务Ⅱ",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 2.66,
+      "pct_chg": 20.0,
+      "first_time": "93151",
+      "open_times": 0,
+      "float_mv_yi": 181.5,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.7亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "600584.SH",
+      "name": "长电科技",
+      "industry": "半导体",
+      "theme": "韬（τ）定律概念、自主可控、科技重组预期概念",
+      "limit_times": 2,
+      "fd_amount_yi": 2.63,
+      "pct_chg": 10.0,
+      "first_time": "111648",
+      "open_times": 4,
+      "float_mv_yi": 1035.0,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.6亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "601869.SH",
+      "name": "长飞光纤",
+      "industry": "通信设备",
+      "theme": "高速铜缆互联、铜缆高速连接、太赫兹",
+      "limit_times": 2,
+      "fd_amount_yi": 2.2,
+      "pct_chg": 10.0,
+      "first_time": "111246",
+      "open_times": 0,
+      "float_mv_yi": 989.8,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.2亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "603186.SH",
+      "name": "华正新材",
+      "industry": "元件",
+      "theme": "锂电池概念、芯片概念、绿色电力",
+      "limit_times": 2,
+      "fd_amount_yi": 2.22,
+      "pct_chg": 10.0,
+      "first_time": "93107",
+      "open_times": 6,
+      "float_mv_yi": 216.0,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.2亿 (一字率26%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停226只，筛出 25 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261201",
+  "next_day": "20261202",
+  "generated_at": "2026-12-01T22:00:30+08:00",
+  "n_total": 65,
+  "n_candidates": 16,
+  "candidates": [
+    {
+      "ts_code": "600641.SH",
+      "name": "先导基电",
+      "industry": "半导体",
+      "theme": "高端装备、长江存储概念、设备更新",
+      "limit_times": 3,
+      "fd_amount_yi": 5.24,
+      "pct_chg": 9.99,
+      "first_time": "93002",
+      "open_times": 0,
+      "float_mv_yi": 312.6,
+      "prob_yizi": 36.0,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=5.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "603608.SH",
+      "name": "天创股份",
+      "industry": "服装家纺",
+      "theme": "C2M概念",
+      "limit_times": 3,
+      "fd_amount_yi": 2.06,
+      "pct_chg": 10.01,
+      "first_time": "92502",
+      "open_times": 0,
+      "float_mv_yi": 76.1,
+      "prob_yizi": 32.7,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=2.1亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "000158.SZ",
+      "name": "常山北明",
+      "industry": "IT服务Ⅱ",
+      "theme": "华为鸿蒙、华为盘古、ERP概念",
+      "limit_times": 4,
+      "fd_amount_yi": 22.21,
+      "pct_chg": 10.0,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 294.0,
+      "prob_yizi": 32.0,
+      "prob_up": 43.7,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=22.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002261.SZ",
+      "name": "拓维信息",
+      "industry": "软件开发",
+      "theme": "托育服务",
+      "limit_times": 4,
+      "fd_amount_yi": 4.14,
+      "pct_chg": 10.01,
+      "first_time": "92500",
+      "open_times": 1,
+      "float_mv_yi": 319.9,
+      "prob_yizi": 32.0,
+      "prob_up": 43.7,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=4.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002197.SZ",
+      "name": "证通电子",
+      "industry": "计算机设",
+      "theme": "数字水印、垃圾分类",
+      "limit_times": 5,
+      "fd_amount_yi": 5.08,
+      "pct_chg": 9.95,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 50.1,
+      "prob_yizi": 31.0,
+      "prob_up": 47.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=5 (一字率20%)",
+        "封单=5.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002281.SZ",
+      "name": "光迅科技",
+      "industry": "通信设备",
+      "theme": "阿里巴巴概念、量子科技、超节点概念",
+      "limit_times": 3,
+      "fd_amount_yi": 1.57,
+      "pct_chg": 10.0,
+      "first_time": "93639",
+      "open_times": 6,
+      "float_mv_yi": 828.0,
+      "prob_yizi": 30.2,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.6亿 (一字率21%)"
+      ]
+    },
+    {
+      "ts_code": "603186.SH",
+      "name": "华正新材",
+      "industry": "元件",
+      "theme": "锂电池概念、芯片概念、绿色电力",
+      "limit_times": 3,
+      "fd_amount_yi": 1.52,
+      "pct_chg": 10.0,
+      "first_time": "94046",
+      "open_times": 6,
+      "float_mv_yi": 237.6,
+      "prob_yizi": 30.2,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.5亿 (一字率21%)"
+      ]
+    },
+    {
+      "ts_code": "000026.SZ",
+      "name": "飞亚达",
+      "industry": "饰品",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.81,
+      "pct_chg": 10.02,
+      "first_time": "93054",
+      "open_times": 0,
+      "float_mv_yi": 96.4,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.8亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "000766.SZ",
+      "name": "通化金马",
+      "industry": "化学制药",
+      "theme": "阿尔茨海默概念、阿尔兹海默症、工业大麻",
+      "limit_times": 3,
+      "fd_amount_yi": 1.21,
+      "pct_chg": 10.03,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 122.8,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.2亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "603009.SH",
+      "name": "北特科技",
+      "industry": "汽车零部件",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.05,
+      "pct_chg": 10.0,
+      "first_time": "93123",
+      "open_times": 52,
+      "float_mv_yi": 189.3,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.1亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603061.SH",
+      "name": "金海通",
+      "industry": "半导体",
+      "theme": "半导体设备",
+      "limit_times": 3,
+      "fd_amount_yi": 0.0,
+      "pct_chg": 10.0,
+      "first_time": "93255",
+      "open_times": 10,
+      "float_mv_yi": 200.7,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.0亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603306.SH",
+      "name": "华懋科技",
+      "industry": "汽车零部件",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.3,
+      "pct_chg": 10.01,
+      "first_time": "93517",
+      "open_times": 4,
+      "float_mv_yi": 157.9,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.3亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603739.SH",
+      "name": "蔚蓝生物",
+      "industry": "化学制品",
+      "theme": "禽流感、动物疫苗",
+      "limit_times": 3,
+      "fd_amount_yi": 0.38,
+      "pct_chg": 10.02,
+      "first_time": "92502",
+      "open_times": 0,
+      "float_mv_yi": 35.3,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.4亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "605178.SH",
+      "name": "时空科技",
+      "industry": "专业工程",
+      "theme": "网约车、空间计算、空中成像",
+      "limit_times": 3,
+      "fd_amount_yi": 0.16,
+      "pct_chg": 10.0,
+      "first_time": "92502",
+      "open_times": 2,
+      "float_mv_yi": 57.5,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.2亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "000831.SZ",
+      "name": "中国稀土",
+      "industry": "小金属",
+      "theme": "同花顺中特估100",
+      "limit_times": 1,
+      "fd_amount_yi": 4.11,
+      "pct_chg": 9.99,
+      "first_time": "135433",
+      "open_times": 0,
+      "float_mv_yi": 461.5,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=4.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "600111.SH",
+      "name": "北方稀土",
+      "industry": "小金属",
+      "theme": "上证50样本股",
+      "limit_times": 1,
+      "fd_amount_yi": 3.76,
+      "pct_chg": 10.01,
+      "first_time": "140804",
+      "open_times": 0,
+      "float_mv_yi": 1295.3,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.8亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停65只，筛出 16 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}

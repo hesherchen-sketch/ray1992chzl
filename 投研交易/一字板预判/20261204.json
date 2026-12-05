@@ -1,0 +1,144 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261204",
+  "next_day": "20261207",
+  "generated_at": "2026-12-04T22:00:29+08:00",
+  "n_total": 37,
+  "n_candidates": 7,
+  "candidates": [
+    {
+      "ts_code": "603232.SH",
+      "name": "格尔软件",
+      "industry": "软件开发",
+      "theme": "西部陆海新通道、自主可控、移动支付",
+      "limit_times": 3,
+      "fd_amount_yi": 4.09,
+      "pct_chg": 9.99,
+      "first_time": "92501",
+      "open_times": 0,
+      "float_mv_yi": 44.8,
+      "prob_yizi": 36.0,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=4.1亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000536.SZ",
+      "name": "华映科技",
+      "industry": "光学光电",
+      "theme": "福建自贸区、玻璃基板、华为手机产业链",
+      "limit_times": 3,
+      "fd_amount_yi": 0.53,
+      "pct_chg": 9.97,
+      "first_time": "101536",
+      "open_times": 2,
+      "float_mv_yi": 109.7,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.5亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "600198.SH",
+      "name": "大唐电信",
+      "industry": "通信设备",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.58,
+      "pct_chg": 10.03,
+      "first_time": "92501",
+      "open_times": 2,
+      "float_mv_yi": 104.3,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.6亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "000555.SZ",
+      "name": "神州信息",
+      "industry": "IT服务Ⅱ",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 2.51,
+      "pct_chg": 9.97,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 115.0,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.5亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "002226.SZ",
+      "name": "江南化工",
+      "industry": "化学制品",
+      "theme": "民爆概念、中吉乌铁路概念",
+      "limit_times": 2,
+      "fd_amount_yi": 2.52,
+      "pct_chg": 10.03,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 197.6,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.5亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "002268.SZ",
+      "name": "电科网安",
+      "industry": "计算机设",
+      "theme": "跨境支付、EDR概念",
+      "limit_times": 2,
+      "fd_amount_yi": 2.52,
+      "pct_chg": 10.02,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 142.9,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.5亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "600839.SH",
+      "name": "四川长虹",
+      "industry": "黑色家电",
+      "theme": "血氧仪",
+      "limit_times": 1,
+      "fd_amount_yi": 3.56,
+      "pct_chg": 9.97,
+      "first_time": "130236",
+      "open_times": 0,
+      "float_mv_yi": 396.9,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.6亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停37只，筛出 7 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}
