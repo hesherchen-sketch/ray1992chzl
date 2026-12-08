@@ -1,0 +1,106 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261207",
+  "next_day": "20261208",
+  "generated_at": "2026-12-07T22:00:29+08:00",
+  "n_total": 51,
+  "n_candidates": 5,
+  "candidates": [
+    {
+      "ts_code": "001255.SZ",
+      "name": "博菲电气",
+      "industry": "塑料",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 2.85,
+      "pct_chg": 10.0,
+      "first_time": "93348",
+      "open_times": 2,
+      "float_mv_yi": 21.7,
+      "prob_yizi": 32.7,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=2.8亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "603232.SH",
+      "name": "格尔软件",
+      "industry": "软件开发",
+      "theme": "西部陆海新通道、自主可控、移动支付",
+      "limit_times": 4,
+      "fd_amount_yi": 3.18,
+      "pct_chg": 10.02,
+      "first_time": "92501",
+      "open_times": 0,
+      "float_mv_yi": 49.3,
+      "prob_yizi": 32.0,
+      "prob_up": 43.7,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=3.2亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000555.SZ",
+      "name": "神州信息",
+      "industry": "IT服务Ⅱ",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 1.67,
+      "pct_chg": 10.0,
+      "first_time": "93003",
+      "open_times": 0,
+      "float_mv_yi": 126.5,
+      "prob_yizi": 30.2,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.7亿 (一字率21%)"
+      ]
+    },
+    {
+      "ts_code": "002268.SZ",
+      "name": "电科网安",
+      "industry": "计算机设",
+      "theme": "跨境支付、EDR概念",
+      "limit_times": 3,
+      "fd_amount_yi": 0.58,
+      "pct_chg": 9.99,
+      "first_time": "93457",
+      "open_times": 4,
+      "float_mv_yi": 157.2,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.6亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "002195.SZ",
+      "name": "岩山科技",
+      "industry": "IT服务Ⅱ",
+      "theme": "AMD概念",
+      "limit_times": 1,
+      "fd_amount_yi": 3.58,
+      "pct_chg": 10.04,
+      "first_time": "93233",
+      "open_times": 0,
+      "float_mv_yi": 320.1,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.6亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停51只，筛出 5 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}
