@@ -1,0 +1,144 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261211",
+  "next_day": "20261214",
+  "generated_at": "2026-12-11T22:00:29+08:00",
+  "n_total": 57,
+  "n_candidates": 7,
+  "candidates": [
+    {
+      "ts_code": "000888.SZ",
+      "name": "峨眉山Ａ",
+      "industry": "旅游及景",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 2.26,
+      "pct_chg": 9.99,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 76.0,
+      "prob_yizi": 32.7,
+      "prob_up": 43.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=2.3亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "000721.SZ",
+      "name": "西安饮食",
+      "industry": "酒店餐饮",
+      "theme": "",
+      "limit_times": 5,
+      "fd_amount_yi": 3.72,
+      "pct_chg": 9.99,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 46.8,
+      "prob_yizi": 31.0,
+      "prob_up": 47.6,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=5 (一字率20%)",
+        "封单=3.7亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "002017.SZ",
+      "name": "东信和平",
+      "industry": "通信设备",
+      "theme": "跨境支付(CIPS)、横琴新区",
+      "limit_times": 3,
+      "fd_amount_yi": 1.58,
+      "pct_chg": 10.0,
+      "first_time": "94051",
+      "open_times": 1,
+      "float_mv_yi": 100.8,
+      "prob_yizi": 30.2,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.6亿 (一字率21%)"
+      ]
+    },
+    {
+      "ts_code": "603370.SH",
+      "name": "华新精科",
+      "industry": "电机Ⅱ",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 0.61,
+      "pct_chg": 10.01,
+      "first_time": "93003",
+      "open_times": 2,
+      "float_mv_yi": 25.5,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.6亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "000030.SZ",
+      "name": "富奥股份",
+      "industry": "汽车零部件",
+      "theme": "",
+      "limit_times": 2,
+      "fd_amount_yi": 3.01,
+      "pct_chg": 9.97,
+      "first_time": "93000",
+      "open_times": 0,
+      "float_mv_yi": 68.2,
+      "prob_yizi": 19.0,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=3.0亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "000530.SZ",
+      "name": "冰山冷热",
+      "industry": "通用设备",
+      "theme": "远东大开发、统一大市场、空气能热泵",
+      "limit_times": 2,
+      "fd_amount_yi": 2.11,
+      "pct_chg": 9.98,
+      "first_time": "93757",
+      "open_times": 0,
+      "float_mv_yi": 77.4,
+      "prob_yizi": 15.8,
+      "prob_up": 39.6,
+      "rank": "观察",
+      "evidence": [
+        "连板=2 (一字率13%)",
+        "封单=2.1亿 (一字率26%)"
+      ]
+    },
+    {
+      "ts_code": "002432.SZ",
+      "name": "九安医疗",
+      "industry": "医疗器械",
+      "theme": "银发经济、跨境电商、血氧仪",
+      "limit_times": 1,
+      "fd_amount_yi": 3.47,
+      "pct_chg": 10.0,
+      "first_time": "93054",
+      "open_times": 1,
+      "float_mv_yi": 256.1,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.5亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停57只，筛出 7 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}
