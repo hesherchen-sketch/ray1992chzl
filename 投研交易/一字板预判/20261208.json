@@ -1,0 +1,106 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261208",
+  "next_day": "20261209",
+  "generated_at": "2026-12-08T22:00:30+08:00",
+  "n_total": 108,
+  "n_candidates": 5,
+  "candidates": [
+    {
+      "ts_code": "000521.SZ",
+      "name": "长虹美菱",
+      "industry": "白色家电",
+      "theme": "血氧仪",
+      "limit_times": 3,
+      "fd_amount_yi": 1.47,
+      "pct_chg": 9.96,
+      "first_time": "93133",
+      "open_times": 0,
+      "float_mv_yi": 53.1,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.5亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "002855.SZ",
+      "name": "捷荣技术",
+      "industry": "消费电子",
+      "theme": "风电、虚拟现实、消费电子",
+      "limit_times": 3,
+      "fd_amount_yi": 0.23,
+      "pct_chg": 9.99,
+      "first_time": "93006",
+      "open_times": 5,
+      "float_mv_yi": 35.5,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.2亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603038.SH",
+      "name": "华立股份",
+      "industry": "装修建材",
+      "theme": "华为鸿蒙、净水概念",
+      "limit_times": 3,
+      "fd_amount_yi": 0.62,
+      "pct_chg": 10.02,
+      "first_time": "93118",
+      "open_times": 2,
+      "float_mv_yi": 42.5,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.6亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "002268.SZ",
+      "name": "电科网安",
+      "industry": "计算机设",
+      "theme": "跨境支付、EDR概念",
+      "limit_times": 4,
+      "fd_amount_yi": 1.22,
+      "pct_chg": 10.0,
+      "first_time": "142036",
+      "open_times": 0,
+      "float_mv_yi": 172.9,
+      "prob_yizi": 21.7,
+      "prob_up": 38.1,
+      "rank": "关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=1.2亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "002131.SZ",
+      "name": "利欧股份",
+      "industry": "通用设备",
+      "theme": "MCP概念、AI营销",
+      "limit_times": 1,
+      "fd_amount_yi": 3.72,
+      "pct_chg": 9.95,
+      "first_time": "94236",
+      "open_times": 0,
+      "float_mv_yi": 271.7,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=3.7亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停108只，筛出 5 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}

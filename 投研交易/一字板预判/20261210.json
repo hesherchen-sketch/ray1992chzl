@@ -1,0 +1,106 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261210",
+  "next_day": "20261211",
+  "generated_at": "2026-12-10T22:00:29+08:00",
+  "n_total": 59,
+  "n_candidates": 5,
+  "candidates": [
+    {
+      "ts_code": "002467.SZ",
+      "name": "二六三",
+      "industry": "通信服务",
+      "theme": "语音技术、海南VPN、智谱AI概念",
+      "limit_times": 3,
+      "fd_amount_yi": 0.77,
+      "pct_chg": 10.06,
+      "first_time": "100351",
+      "open_times": 0,
+      "float_mv_yi": 76.3,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.8亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "002786.SZ",
+      "name": "银宝山新",
+      "industry": "专用设备",
+      "theme": "比亚迪产业链、大飞机、国企重组合并",
+      "limit_times": 3,
+      "fd_amount_yi": 1.27,
+      "pct_chg": 9.94,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 38.1,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.3亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "603316.SH",
+      "name": "诚邦股份",
+      "industry": "半导体",
+      "theme": "特色小镇、污水处理、水利",
+      "limit_times": 3,
+      "fd_amount_yi": 0.53,
+      "pct_chg": 9.97,
+      "first_time": "93010",
+      "open_times": 2,
+      "float_mv_yi": 32.9,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.5亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603360.SH",
+      "name": "百傲化学",
+      "industry": "农化制品",
+      "theme": "光刻机",
+      "limit_times": 3,
+      "fd_amount_yi": 0.05,
+      "pct_chg": 10.04,
+      "first_time": "105132",
+      "open_times": 14,
+      "float_mv_yi": 88.2,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.0亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "000721.SZ",
+      "name": "西安饮食",
+      "industry": "酒店餐饮",
+      "theme": "",
+      "limit_times": 4,
+      "fd_amount_yi": 1.67,
+      "pct_chg": 10.07,
+      "first_time": "93112",
+      "open_times": 0,
+      "float_mv_yi": 42.6,
+      "prob_yizi": 26.2,
+      "prob_up": 38.1,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=4 (一字率22%)",
+        "封单=1.7亿 (一字率21%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停59只，筛出 5 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}

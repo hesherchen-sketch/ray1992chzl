@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>2026-12-09 午盘通道切换与数据路径修复</title><meta charset="utf-8"/><link rel="preload" href="../index-5a23ce28.css" as="style"/><link rel="preload" href="../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="沧海巨浪"/><meta property="og:title" content="2026-12-09 午盘通道切换与数据路径修复"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="2026-12-09 午盘通道切换与数据路径修复"/><meta name="twitter:description" content="2026-12-09 午盘通道切换、D1 安全网对齐与数据路径修复 1."/><meta property="og:description" content="2026-12-09 午盘通道切换、D1 安全网对齐与数据路径修复 1."/><meta property="og:image:alt" content="2026-12-09 午盘通道切换、D1 安全网对齐与数据路径修复 1."/><meta property="og:image" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta property="og:image:url" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta name="twitter:image" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="hesherchen-sketch.github.io/ray1992chzl"/><meta property="og:url" content="https://hesherchen-sketch.github.io/ray1992chzl/系统进化/2026-12-09-午盘通道切换与数据路径修复"/><meta property="twitter:url" content="https://hesherchen-sketch.github.io/ray1992chzl/系统进化/2026-12-09-午盘通道切换与数据路径修复"/><link rel="icon" href="../static/icon.png"/><meta name="description" content="2026-12-09 午盘通道切换、D1 安全网对齐与数据路径修复 1."/><meta name="generator" content="Quartz"/><link href="../index-5a23ce28.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/></head><body data-slug="系统进化/2026-12-09-午盘通道切换与数据路径修复" data-basepath="/ray1992chzl"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="..">沧海巨浪</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-1595" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-1595" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../系统进化/">系统进化</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>2026-12-09 午盘通道切换与数据路径修复</a></div></nav><h1 class="article-title">2026-12-09 午盘通道切换与数据路径修复</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-09T23:51:49.000Z">2026年12月10日</time><span>13分钟阅读</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="2026-12-09-午盘通道切换d1-安全网对齐与数据路径修复">2026-12-09 午盘通道切换、D1 安全网对齐与数据路径修复<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2026-12-09-午盘通道切换d1-安全网对齐与数据路径修复" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<h2 id="1-授权与要求">1. 授权与要求<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#1-授权与要求" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>用户原话（2026-12-09 13:26 左右）：</p>
+<blockquote>
+<p>午盘那两个 cron 要切，然后你看一下，今天1209的日志，看看有没有我们问题？arkcli auth login volc-sso 已经登入了，D1 安全网也抬到 high</p>
+</blockquote>
+<p>范围：① 11:35 午盘快照、11:40 午盘修订两个 profile cron 切 DeepSeek；② 检查 12-09 日志；③ SSO 已登录后额度闸门对齐；④ D1 安全网 reasoning high。</p>
+<h2 id="2-结论速览">2. 结论速览<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#2-结论速览" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>项</th><th>结果</th></tr></thead><tbody><tr><td>12-09 主链</td><td>R1-R7 + D1 <strong>全部 attempt 1 成功</strong>，零换池、零续跑，全部 <code>deepseek-v4.1-flash</code> + <code>reasoning=high</code></td></tr><tr><td>D1 落盘</td><td>07:45 完成（昨日 08:30）；plan <code>status=ok</code> / <code>production_ready=true</code> / <code>decision_source=llm</code>，执行池 5 只、观察池 20 只</td></tr><tr><td>午盘两个 cron</td><td>13:xx 切 <code>volcengine-agent-plan / deepseek-v4.1-flash</code> + <code>reasoning=high</code>；<strong>当晚按用户指示已回滚到 MiniMax</strong>（见 §8）</td></tr><tr><td>D1 安全网</td><td><code>--reasoning high</code>，max-turns 70→150（主链实测 D1 需 74 轮）</td></tr><tr><td>额度闸门</td><td>产品名 <code>coding-plan</code>→<code>agent-plan</code>；实测 <code>GATE=keep PERCENT≈4.7</code>，不再 failopen</td></tr><tr><td>两道数据路径 bug</td><td><code>strength_split</code> / <code>expectation_gap</code> 已修（stock_basic 命名 + 盘前日期回退），今日产物已重生成</td></tr><tr><td>遗留</td><td>iLink 会话过期；R4 <code>kol_confirm</code> 结构性全 pending；当日 attention 不可得；13:00 rt_k 瞬时失败；cron 内 execute_code 被拦；<strong>月度额度按进度约 5-6 个交易日见底</strong></td></tr></tbody></table></div>
+<h2 id="3-逐项真相12-09-日志">3. 逐项真相（12-09 日志）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#3-逐项真相12-09-日志" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<h3 id="31-主链datalogsresearch_shell20261209cron_061028_76865log">3.1 主链（<code>data/logs/research_shell/20261209/cron_061028_76865.log</code>）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#31-主链datalogsresearch_shell20261209cron_061028_76865log" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<pre><code>▶ R1 推理通道 volcengine-agent-plan/deepseek-v4.1-flash (attempt 1, turns=100, reasoning=high)
+▶ R4 ... turns=130 ...  ✅ R4 成功 (attempt 1)
+▶ R2 ... turns=130 ...  ✅ R2 成功 (attempt 1)
+✅ R1/R3/R4/R5/R6/D1 全部 attempt 1 成功
+research_summary: status=partial, units=7, missing=[], contracts_passed=True
+</code></pre>
+<ul>
+<li>12-08 的重试黑洞未复现：全天 <code>cron_*.log</code> 无 <code>⟲ 换池</code>、无 <code>↻ 续跑</code>。</li>
+<li>今日额度消耗（API 日志 in+out）：DeepSeek 107.7M；MiniMax 14.3M（全部来自 11:35/11:40 两个午盘 cron，今晨主链 0）。</li>
+</ul>
+<h3 id="32-数据路径-bug已修">3.2 数据路径 bug（已修）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#32-数据路径-bug已修" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>strength_split_daily.py</code> 读 <code>data/raw/&lt;date>/stock_basic.json</code>，实际落盘名是 <code>stock_basic_&lt;date>.json</code>（或晚间 <code>stock_basic.json</code>），且盘前当日 <code>daily_&lt;date>.json</code> 尚不存在 → 连续两日 <code>FileNotFoundError</code>，R2/D1 退回单一口径。
+<ul>
+<li>修法：名录双名兼容；行情基准日回退到 <code>≤date</code> 的最近一个有 <code>daily</code> 的目录（今日回退到 20261208）；<code>limit_list_&lt;date></code> 兼容 <code>limit_&lt;date></code>；产物新增 <code>data_date</code>。</li>
+<li>实测：<code>--date 20261209</code> rc=0，<code>data_date=20261208</code>，链条 3 条、行业 12、核心票 8 / 情绪票 9。</li>
+</ul>
+</li>
+<li><code>build_expectation_gap.py</code> 同样只认 <code>stock_basic.json</code>、且 <code>--market-date</code> 未传时按当日取行情。
+<ul>
+<li>修法：名录双名兼容；未显式传 <code>--market-date</code> 时自动回退最近有 <code>daily</code> 的目录。</li>
+<li>实测：<code>status=ok</code>，文章 95 篇、有效点名 15、未定价 6 / 已定价 6 / 反向 3（原为 no_input）。</li>
+</ul>
+</li>
+</ul>
+<h3 id="33-额度闸门sso-已登录">3.3 额度闸门（SSO 已登录）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#33-额度闸门sso-已登录" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p><code>arkcli usage plan --product agent-plan</code> 当前：</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>窗口</th><th>已用</th><th>总量</th><th>百分比</th><th>重置</th></tr></thead><tbody><tr><td>5h</td><td>1,173</td><td>25,000</td><td>4.69%</td><td>2026-12-09 15:05</td></tr><tr><td>weekly</td><td>37,883</td><td>87,500</td><td>43.29%</td><td>2026-12-14 00:00</td></tr><tr><td>monthly</td><td>152,171</td><td>250,000</td><td>60.87%</td><td>2026-12-23 23:59</td></tr></tbody></table></div>
+<p>闸门实测：<code>GATE=keep PERCENT=4.69 PRODUCT=agent-plan</code>（原为 failopen）。</p>
+<p><strong>月度风险（重要）</strong>：12-01 至 12-09 已用 60.9%，折合约 6.8%/工作日；剩余 39.1% 按同速约 5-6 个交易日见底（约 12-16~17），早于 12-23 重置。按 <code>usage plan-details</code> 的实际日消耗：12-07 169.6M、12-08 197.3M、12-09（至 13:30）128.5M tokens。若月度见底，主链会按新规则在真 429 时切 MiniMax 备池，不会开天窗，但「尽量 DeepSeek」会中断。</p>
+<h3 id="34-其他日志发现">3.4 其他日志发现<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#34-其他日志发现" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>iLink 会话过期</strong>：08:00 盘前自检失败、09:10 早盘简报 <code>delivery_outcome=suppressed</code>，错误均为 <code>ret=-2 prepare failed — the user must send the bot a message first</code>。需要用户在微信给 bot 发一句话重建会话。</li>
+<li><strong>R4 <code>kol_confirm</code> 全 pending</strong>：R4 skill 把 R3 交叉标为「可选、若 R3 已落盘」，但排程上 R4 与 R1 同批、R3 在其后 → 实际永远读不到 R3，27 个板块全部 <code>pending(R3未落盘)</code>。属于结构性死交叉，不是当日故障。</li>
+<li><strong>当日 attention 不可得</strong>：06:00 fetch 的人气榜解析到最近交易日 20261208（当日榜单盘前未发布），D1 未用旧文件冒充，如实标注缺失。</li>
+<li><strong>13:00 盘中快照失败一次</strong>：<code>tushare rt_k</code> 返回「参数不正确，无法拼凑出合格的查询条件」，13:10 起恢复；瞬时上游错误，未重试。</li>
+<li><strong>cron 内 <code>execute_code</code> 被策略拦截</strong>：09:10、09:27、10:05、11:05、12:05、13:05 多次出现 <code>BLOCKED: execute_code runs arbitrary local Python ... Cron jobs run without a user present</code>，agent 改走 terminal 才能完成；每小时总结任务存在固定浪费。</li>
+<li>R1 degraded（跨资产 + 两融 T+1 缺口）、R3 degraded（L2 群聊 0 字节 / WeFlow 下线）为已知数据缺口，不是新故障。</li>
+</ul>
+<h2 id="4-前后对比">4. 前后对比<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#4-前后对比" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>项</th><th>12-08</th><th>12-09</th></tr></thead><tbody><tr><td>主链重试</td><td>R7/R4/R2 多次切 MiniMax，R4 未交付</td><td>全部 attempt 1，零换池</td></tr><tr><td>D1 完成时刻</td><td>08:30（安全网后）</td><td>07:45</td></tr><tr><td>研究链 MiniMax</td><td>55.8M</td><td>0</td></tr><tr><td>strength_split</td><td>FileNotFoundError，单一口径</td><td>已产出（data_date=T-1）</td></tr><tr><td>expectation_gap</td><td>no_input（0 只名录）</td><td>ok（15 个有效点名）</td></tr><tr><td>午盘两个 cron</td><td>minimax-cn</td><td>deepseek-v4.1-flash + high（当晚已回滚 minimax）</td></tr><tr><td>D1 安全网</td><td>medium / 70 轮</td><td>high / 150 轮</td></tr><tr><td>额度闸门</td><td>failopen（SSO 空 + 查错 SKU）</td><td>keep（agent-plan 4.69%）</td></tr></tbody></table></div>
+<h2 id="5-根因">5. 根因<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#5-根因" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ol>
+<li>盘前脚本按「当日」路径读行情/名录，而这两类文件是<strong>盘后</strong>才落盘且命名有两种（<code>stock_basic.json</code> / <code>stock_basic_&lt;date>.json</code>、<code>limit_list_&lt;date></code> / <code>limit_&lt;date></code>）→ 每个交易日盘前必失败，只是被 <code>|| echo WARN</code> 掩盖。</li>
+<li>排名/交叉依赖写在 skill 里，但排程顺序没有对应：R4 的 R3 交叉永远 pending。</li>
+<li>额度闸门查的是 <code>coding-plan</code> 且 SSO 长期失效，事前决策长期不存在。</li>
+</ol>
+<h2 id="6-改进建议">6. 改进建议<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#6-改进建议" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><strong>P0（已实施）</strong>：两道数据路径修复、午盘 cron 切 DeepSeek、D1 安全网 high/150、闸门产品名 agent-plan。</li>
+<li><strong>P1（已按用户指示执行，当晚）</strong>：月度额度分配——晚间非关键任务移回 MiniMax、午盘两个 cron 回滚，见 §8。剩余风险：早盘主链仍 <del>110M/天，月度剩余约 39%，约 12-17</del>18 见底；若要撑到 12-23 仍需加购/进一步迁移。</li>
+<li><strong>P1（待用户）</strong>：iLink 会话重建（微信给 bot 发一句话）。</li>
+<li><del><strong>P1（待签）</strong>：月度额度策略</del>（已被用户 12-09 晚指示取代，见 §8）</li>
+<li><strong>P2</strong>：R4 的 R3 交叉要么按依赖把 R4 排到 R3 之后，要么从 skill 删除该可选交叉，避免长期假 pending。</li>
+<li><strong>P2</strong>：每小时盘中总结 prompt 增加「禁止 execute_code，只用 terminal」。</li>
+<li><strong>P3</strong>：当日 attention 缺失为源数据时点限制，保持如实缺失；若要盘前可用，需另接实时人气榜源（新增数据源，需签核）。</li>
+</ul>
+<h2 id="7-变更文件清单--未尽事项">7. 变更文件清单 + 未尽事项<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#7-变更文件清单--未尽事项" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<ul>
+<li><code>scripts/research/strength_split_daily.py</code>（名录/日期/limit 兼容，输出 <code>data_date</code>）</li>
+<li><code>scripts/research/build_expectation_gap.py</code>（名录兼容、market_date 自动回退）</li>
+<li><code>scripts/plan/ensure_watchlist_plan.py</code>（<code>--reasoning high</code>、max-turns 150）</li>
+<li><code>scripts/cron/quota_gate.py</code>（产品默认 agent-plan）</li>
+<li>两个 profile cron：<code>canghai-plan</code> P2 11:40（<code>75bf632522ce</code>）、<code>canghai-fetch</code> 午盘快照 11:35（<code>a314bd2ac6bb</code>）→ <code>volcengine-agent-plan / deepseek-v4.1-flash / high</code>（<strong>当晚已回滚 MiniMax，见 §8</strong>）</li>
+<li>备份：<code>~/.hermes-canghai/cache/scratch/chzl-cfg-backup-20261209/</code></li>
+<li>今日重生成的产物：<code>data/research/20261209/strength_split.json</code>、<code>_body_strength_split.md</code>、<code>expectation_gap.json</code>（生成时刻 13:3x，行情基准 20261208；D1 已于 07:45 跑完，本次不回灌 D1）</li>
+<li>未动：profile <code>agent.reasoning_effort</code>（仍 medium，关键入口由命令行覆盖）、E2 周任务（仍 pin MiniMax）</li>
+</ul>
+<h2 id="8-2026-12-09-晚追加额度分配调整用户指示已实施">8. 2026-12-09 晚追加：额度分配调整（用户指示，已实施）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#8-2026-12-09-晚追加额度分配调整用户指示已实施" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>用户原话：<code>把晚间非关键任务移回 MiniMax（E1 复盘、事件追踪、小盘挖掘等，约省 40M/天）；午盘两个任务先回滚到 MiniMax（刚切，省 14M/天；备份还在 ~/.hermes-canghai/cache/scratch/chzl-cfg-backup-20261209/）；</code></p>
+<h3 id="移回-minimax-的晚间低频-agent-任务已回读">移回 MiniMax 的晚间/低频 agent 任务（已回读）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#移回-minimax-的晚间低频-agent-任务已回读" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>job_id</th><th>时点</th><th>任务</th><th>原 DeepSeek 日耗</th></tr></thead><tbody><tr><td>bbfa5007d424</td><td>18:00 工作日</td><td>E1 每日复盘</td><td>16.6M</td></tr><tr><td>5fbc386914cd</td><td>18:30 工作日</td><td>复盘推送</td><td>0.9M</td></tr><tr><td>6364b9c63227</td><td>19:00 每天</td><td>事件追踪</td><td>12.6M</td></tr><tr><td>a9b5eb63af43</td><td>19:30 工作日</td><td>小盘挖掘</td><td>6.8M</td></tr><tr><td>e9f209e44863</td><td>周五 19:30</td><td>insider 追踪</td><td>低频</td></tr><tr><td>8588cd3d9943</td><td>周一 07:30</td><td>催化剂日历</td><td>低频</td></tr><tr><td>d49fb5310923</td><td>每月 1 日 06:30</td><td>红利筛选</td><td>低频</td></tr><tr><td>4db0fe22a72d</td><td>周六/日 18:00</td><td>周末情报包</td><td>低频</td></tr></tbody></table></div>
+<p>合计日均约 <strong>36.9M</strong> 从 DeepSeek 移出（低频任务另计）。</p>
+<h3 id="午盘两个-cron-回滚已回读">午盘两个 cron 回滚（已回读）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#午盘两个-cron-回滚已回读" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>canghai-plan · 午盘修订(P2)</code> <code>75bf632522ce</code> → <code>minimax-cn / MiniMax-M3.1-Flash</code>，reasoning 已清空（恢复原状态），next 12-10 11:40</li>
+<li><code>canghai-fetch · 午盘快照</code> <code>a314bd2ac6bb</code> → <code>minimax-cn / MiniMax-M3.1-Flash</code>，reasoning 已清空，next 12-10 11:35</li>
+</ul>
+<p>合计再移出 <strong>~14.3M/天</strong>。</p>
+<h3 id="仍保留在-deepseek-的任务">仍保留在 DeepSeek 的任务<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#仍保留在-deepseek-的任务" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<p>早盘研究主链（R1-R7/D1，脚本内深度通道）、P1 竞价校准 09:26、竞价快照 09:27、早盘简报 09:10、守正出奇 08:30、每小时盘中总结 10-14 点（约 4.8M/天）。</p>
+<h3 id="调整后预估">调整后预估<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#调整后预估" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>DeepSeek 日耗从 ~165-197M 降到约 <strong>110-130M/天</strong>；</li>
+<li>月度剩余约 39.1%，按新日耗估约 <strong>6 个交易日</strong>（12-17~18）见底，仍早于 12-23 重置；</li>
+<li>若要撑到重置：再把每小时盘中总结（4.8M/天）与守正出奇（2.5M/天）移到 MiniMax，或加购 agent-plan。</li>
+</ul>
+<h3 id="验证">验证<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#验证" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>10 个 job 已回读 provider/model：晚间 8 个 = <code>minimax-cn / MiniMax-M3.1-Flash</code>；午盘 2 个 = 同；早盘 5 个关键任务仍 <code>volcengine-agent-plan / deepseek-v4.1-flash</code>。</li>
+<li>真实调用验证：default profile 与 canghai-review profile 各跑一次 <code>minimax-cn / MiniMax-M3.1-Flash</code>，均返回 OK。</li>
+<li>备份：<code>~/.hermes-canghai/cache/scratch/chzl-cfg-backup-20261209/</code>（含 default jobs.json、两个 profile jobs.json 及 4 个脚本改前副本）。</li>
+</ul>
+<h3 id="首跑观察2026-12-09-晚minimax-真实执行">首跑观察（2026-12-09 晚，MiniMax 真实执行）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#首跑观察2026-12-09-晚minimax-真实执行" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>E1 18:00→18:31 <code>completed</code>，<code>E1_data.json status=complete</code>，人读 md 72KB；但 <strong>MiniMax 消耗 41.2M tokens</strong>，对比 12-08 DeepSeek 的 16.6M（约 2.5 倍），耗时也从约 16 分钟拉到 31 分钟。</li>
+<li>事件追踪 19:00→19:15 <code>completed</code>，10.6M（DeepSeek 12.6M，基本持平）。</li>
+<li>复盘推送 18:30→18:38 <code>completed</code>，6.8M（DeepSeek 0.9M）——其中含多次 iLink 发送失败重试，iLink 修好后应回落。</li>
+<li>小盘挖掘 19:30 起仍在跑（19:49 仍在推进，扩池 md 已写 45KB）。</li>
+<li>全部晚间 job <code>delivery_outcome=suppressed</code>：iLink 会话仍未恢复，微信侧没有收到任何推送。</li>
+<li>MiniMax 当日总量（含午盘 14.3M）已到 <strong>93.5M</strong>；若 MiniMax 套餐有月度上限，需要盯一下，E1 这个 41M 是最大头。</li>
+</ul>
+<h2 id="9-2026-12-09-晚追加minimax-m31--m4用户指示已实施">9. 2026-12-09 晚追加：MiniMax M3.1 → M4（用户指示，已实施）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#9-2026-12-09-晚追加minimax-m31--m4用户指示已实施" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<p>用户反馈：MiniMax M3.1 在思维链里容易过度思考，要求把 MiniMax 侧全部改用 <strong>MiniMax-M4</strong>（2026-12-03 发布的旗舰，模型 ID <code>MiniMax-M4</code>）。</p>
+<h3 id="已改全部回读">已改（全部回读）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#已改全部回读" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>11 个 agent 任务 → <code>minimax-cn / MiniMax-M4</code>，<code>reasoning_effort=medium</code>：
+<ul>
+<li>晚间 8 个：E1 复盘、复盘推送、事件追踪、小盘挖掘、insider、催化剂、红利、周末情报包</li>
+<li>午盘 2 个：P2 午盘修订、午盘快照</li>
+<li>周任务 1 个：E2 周度进化</li>
+</ul>
+</li>
+<li><code>fallback_providers</code>：default + canghai-fetch/plan/research/review 四profile 全部 <code>minimax-cn / MiniMax-M4</code>（原 M3.1）</li>
+<li>四个 profile 的 <code>providers.minimax-cn.default_model</code> / <code>model</code> → <code>MiniMax-M4</code></li>
+<li>早盘关键链仍 <code>volcengine-agent-plan / deepseek-v4.1-flash</code>，未动</li>
+</ul>
+<h3 id="验证-1">验证<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#验证-1" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>真实调用：<code>minimax-cn / MiniMax-M4 --reasoning high</code>（canghai-review）与 <code>--reasoning medium</code>（default）均返回 OK，日志确认 <code>model=MiniMax-M4 provider=minimax-cn</code></li>
+<li><code>fallback list</code>（default + 四个 profile）均显示 <code>1. MiniMax-M4 (via minimax-cn)</code></li>
+<li>11 个 job 逐个回读 provider/model/reasoning；next_run 正常</li>
+<li>坑：Hermes 静态模型目录仍只列到 M3（<code>models_catalog_static.py</code>），M4 不在目录里但显式 <code>-m MiniMax-M4</code> 可直连；<code>--provider minimax-cn</code> 不带 <code>-m</code> 会退回 profile 的 <code>model.default</code>（DeepSeek），所以 cron 必须 provider+model 双 pin</li>
+</ul>
+<h3 id="待观察">待观察<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#待观察" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li>明天 18:00 E1 是第一次 M4 真跑；关注耗时与 token（今晚 M3.1 是 41.2M / 31 分钟），以及思维链是否收敛。</li>
+</ul>
+<h3 id="ilink-事实澄清同日晚">iLink 事实澄清（同日晚）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#ilink-事实澄清同日晚" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><code>weixin</code> 通道是 <strong>DM 推送</strong>（推给用户个人微信），不是微信群聊读取；今天 <code>wechat_cli_5groups.jsonl</code> 为 <strong>0 字节</strong>，系统确实没有在读群。</li>
+<li><code>ret=-2 prepare failed</code> = iLink bot↔用户会话过期；最后一次 inbound 是 <strong>2026-11-19</strong>。只有用户在微信里给 bot 发一句话才能重建，系统侧发送无法自愈。</li>
+<li>用户若不想要手机推送，可把推送类 job 的 <code>deliver</code> 改为 <code>local</code>（不再发微信），但会失去手机通知。</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-1561" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#2026-12-09-午盘通道切换d1-安全网对齐与数据路径修复" data-for="2026-12-09-午盘通道切换d1-安全网对齐与数据路径修复">2026-12-09 午盘通道切换、D1 安全网对齐与数据路径修复</a></li><li class="depth-1"><a href="#1-授权与要求" data-for="1-授权与要求">1. 授权与要求</a></li><li class="depth-1"><a href="#2-结论速览" data-for="2-结论速览">2. 结论速览</a></li><li class="depth-1"><a href="#3-逐项真相12-09-日志" data-for="3-逐项真相12-09-日志">3. 逐项真相（12-09 日志）</a></li><li class="depth-2"><a href="#31-主链datalogsresearch_shell20261209cron_061028_76865log" data-for="31-主链datalogsresearch_shell20261209cron_061028_76865log">3.1 主链（data/logs/research_shell/20261209/cron_061028_76865.log）</a></li><li class="depth-2"><a href="#32-数据路径-bug已修" data-for="32-数据路径-bug已修">3.2 数据路径 bug（已修）</a></li><li class="depth-2"><a href="#33-额度闸门sso-已登录" data-for="33-额度闸门sso-已登录">3.3 额度闸门（SSO 已登录）</a></li><li class="depth-2"><a href="#34-其他日志发现" data-for="34-其他日志发现">3.4 其他日志发现</a></li><li class="depth-1"><a href="#4-前后对比" data-for="4-前后对比">4. 前后对比</a></li><li class="depth-1"><a href="#5-根因" data-for="5-根因">5. 根因</a></li><li class="depth-1"><a href="#6-改进建议" data-for="6-改进建议">6. 改进建议</a></li><li class="depth-1"><a href="#7-变更文件清单--未尽事项" data-for="7-变更文件清单--未尽事项">7. 变更文件清单 + 未尽事项</a></li><li class="depth-1"><a href="#8-2026-12-09-晚追加额度分配调整用户指示已实施" data-for="8-2026-12-09-晚追加额度分配调整用户指示已实施">8. 2026-12-09 晚追加：额度分配调整（用户指示，已实施）</a></li><li class="depth-2"><a href="#移回-minimax-的晚间低频-agent-任务已回读" data-for="移回-minimax-的晚间低频-agent-任务已回读">移回 MiniMax 的晚间/低频 agent 任务（已回读）</a></li><li class="depth-2"><a href="#午盘两个-cron-回滚已回读" data-for="午盘两个-cron-回滚已回读">午盘两个 cron 回滚（已回读）</a></li><li class="depth-2"><a href="#仍保留在-deepseek-的任务" data-for="仍保留在-deepseek-的任务">仍保留在 DeepSeek 的任务</a></li><li class="depth-2"><a href="#调整后预估" data-for="调整后预估">调整后预估</a></li><li class="depth-2"><a href="#验证" data-for="验证">验证</a></li><li class="depth-2"><a href="#首跑观察2026-12-09-晚minimax-真实执行" data-for="首跑观察2026-12-09-晚minimax-真实执行">首跑观察（2026-12-09 晚，MiniMax 真实执行）</a></li><li class="depth-1"><a href="#9-2026-12-09-晚追加minimax-m31--m4用户指示已实施" data-for="9-2026-12-09-晚追加minimax-m31--m4用户指示已实施">9. 2026-12-09 晚追加：MiniMax M3.1 → M4（用户指示，已实施）</a></li><li class="depth-2"><a href="#已改全部回读" data-for="已改全部回读">已改（全部回读）</a></li><li class="depth-2"><a href="#验证-1" data-for="验证-1">验证</a></li><li class="depth-2"><a href="#待观察" data-for="待观察">待观察</a></li><li class="depth-2"><a href="#ilink-事实澄清同日晚" data-for="ilink-事实澄清同日晚">iLink 事实澄清（同日晚）</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-0" class="overflow"><li><a href="../未命名.base" class="internal">未命名</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../static/resource-after-509bcb48.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../postscript-171b89dc.js" type="module" data-persist="true"></script></html>

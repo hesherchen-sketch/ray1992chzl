@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>20261202_价位推导</title><meta charset="utf-8"/><link rel="preload" href="../../index-5a23ce28.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="沧海巨浪"/><meta property="og:title" content="20261202_价位推导"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="20261202_价位推导"/><meta name="twitter:description" content="20261202 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ 止损=以买入价为基准三者取高；买区=决策线/牛线回踩或 pivot 突破；止盈=2R 或前高压制。 分组票现价买区触发止损止盈RR判定买区关系执行池中国稀土 000831.SZ43.4952.09~53.1452.3550.4858.462.00pass需上破 +19.8% 站上买区才成立（不是现在能买）执行池中稀有色 600259.SH58.5263.01~64.9363.0161.6871.432.00pass需上破 +7.7% 站上买区才成立（不是现在能买）执行池超声电子..."/><meta property="og:description" content="20261202 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ 止损=以买入价为基准三者取高；买区=决策线/牛线回踩或 pivot 突破；止盈=2R 或前高压制。 分组票现价买区触发止损止盈RR判定买区关系执行池中国稀土 000831.SZ43.4952.09~53.1452.3550.4858.462.00pass需上破 +19.8% 站上买区才成立（不是现在能买）执行池中稀有色 600259.SH58.5263.01~64.9363.0161.6871.432.00pass需上破 +7.7% 站上买区才成立（不是现在能买）执行池超声电子..."/><meta property="og:image:alt" content="20261202 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ 止损=以买入价为基准三者取高；买区=决策线/牛线回踩或 pivot 突破；止盈=2R 或前高压制。 分组票现价买区触发止损止盈RR判定买区关系执行池中国稀土 000831.SZ43.4952.09~53.1452.3550.4858.462.00pass需上破 +19.8% 站上买区才成立（不是现在能买）执行池中稀有色 600259.SH58.5263.01~64.9363.0161.6871.432.00pass需上破 +7.7% 站上买区才成立（不是现在能买）执行池超声电子..."/><meta property="og:image" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta property="og:image:url" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta name="twitter:image" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="hesherchen-sketch.github.io/ray1992chzl"/><meta property="og:url" content="https://hesherchen-sketch.github.io/ray1992chzl/投研交易/盘前预案/20261202_价位推导"/><meta property="twitter:url" content="https://hesherchen-sketch.github.io/ray1992chzl/投研交易/盘前预案/20261202_价位推导"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="20261202 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ 止损=以买入价为基准三者取高；买区=决策线/牛线回踩或 pivot 突破；止盈=2R 或前高压制。 分组票现价买区触发止损止盈RR判定买区关系执行池中国稀土 000831.SZ43.4952.09~53.1452.3550.4858.462.00pass需上破 +19.8% 站上买区才成立（不是现在能买）执行池中稀有色 600259.SH58.5263.01~64.9363.0161.6871.432.00pass需上破 +7.7% 站上买区才成立（不是现在能买）执行池超声电子..."/><meta name="generator" content="Quartz"/><link href="../../index-5a23ce28.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/></head><body data-slug="投研交易/盘前预案/20261202_价位推导" data-basepath="/ray1992chzl"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">沧海巨浪</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-1159" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-1159" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../投研交易/">投研交易</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../投研交易/盘前预案/">盘前预案</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>20261202_价位推导</a></div></nav><h1 class="article-title">20261202_价位推导</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-02T00:55:32.000Z">2026年12月02日</time><span>24分钟阅读</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="20261202-价位推导明细规则引擎非模型拍价">20261202 价位推导明细（规则引擎，非模型拍价）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#20261202-价位推导明细规则引擎非模型拍价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>引擎: <code>src/plan/price_levels.py</code> ｜ 止损=以买入价为基准三者取高；买区=决策线/牛线回踩或 pivot 突破；止盈=2R 或前高压制。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>分组</th><th>票</th><th>现价</th><th>买区</th><th>触发</th><th>止损</th><th>止盈</th><th>RR</th><th>判定</th><th>买区关系</th></tr></thead><tbody><tr><td>执行池</td><td>中国稀土 000831.SZ</td><td>43.49</td><td>52.09~53.14</td><td>52.35</td><td>50.48</td><td>58.46</td><td>2.00</td><td>pass</td><td>需上破 +19.8% 站上买区才成立（不是现在能买）</td></tr><tr><td>执行池</td><td>中稀有色 600259.SH</td><td>58.52</td><td>63.01~64.93</td><td>63.01</td><td>61.68</td><td>71.43</td><td>2.00</td><td>pass</td><td>需上破 +7.7% 站上买区才成立（不是现在能买）</td></tr><tr><td>执行池</td><td>超声电子 000823.SZ</td><td>24.24</td><td>19.89~20.49</td><td>19.89</td><td>19.47</td><td>22.53</td><td>2.00</td><td>pass</td><td>回踩 15.5% 到买区才触发</td></tr><tr><td>观察池</td><td>北方稀土 600111.SH</td><td>35.83</td><td>34.72~35.78</td><td>34.72</td><td>33.99</td><td>39.36</td><td>2.00</td><td>pass</td><td>买区覆盖现价，按盘中承接执行</td></tr><tr><td>观察池</td><td>金力永磁 300748.SZ</td><td>26.20</td><td>23.45~24.16</td><td>23.45</td><td>22.37</td><td>27.00</td><td>1.59</td><td>pass</td><td>回踩 7.8% 到买区才触发</td></tr><tr><td>观察池</td><td>中科磁业 301141.SZ</td><td>38.10</td><td>33.88~34.91</td><td>33.88</td><td>32.12</td><td>38.10</td><td>1.14</td><td>RR_FAIL</td><td>回踩 8.4% 到买区才触发</td></tr><tr><td>观察池</td><td>盛和资源 600392.SH</td><td>15.51</td><td>16.74~17.25</td><td>16.74</td><td>16.39</td><td>18.97</td><td>2.00</td><td>pass</td><td>需上破 +7.9% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>宁波韵升 600366.SH</td><td>10.23</td><td>10.01~10.32</td><td>10.01</td><td>9.80</td><td>11.36</td><td>2.00</td><td>pass</td><td>买区覆盖现价，按盘中承接执行</td></tr><tr><td>观察池</td><td>天和磁材 603072.SH</td><td>28.29</td><td>27.79~28.63</td><td>27.79</td><td>27.20</td><td>31.49</td><td>2.00</td><td>pass</td><td>买区覆盖现价，按盘中承接执行</td></tr><tr><td>观察池</td><td>北矿科技 600980.SH</td><td>18.12</td><td>17.34~17.87</td><td>17.34</td><td>16.98</td><td>19.65</td><td>2.00</td><td>pass</td><td>回踩 1.4% 到买区才触发</td></tr><tr><td>观察池</td><td>双星新材 002585.SZ</td><td>8.67</td><td>9.16~9.44</td><td>9.16</td><td>8.97</td><td>10.38</td><td>2.00</td><td>pass</td><td>需上破 +5.7% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>三环集团 300408.SZ</td><td>79.80</td><td>89.97~92.71</td><td>89.97</td><td>85.29</td><td>107.55</td><td>2.00</td><td>pass</td><td>需上破 +12.7% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>华正新材 603186.SH</td><td>151.56</td><td>169.87~175.05</td><td>169.87</td><td>166.30</td><td>192.55</td><td>2.00</td><td>pass</td><td>需上破 +12.1% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>振华科技 000733.SZ</td><td>35.81</td><td>35.94~37.04</td><td>35.94</td><td>35.19</td><td>40.74</td><td>2.00</td><td>pass</td><td>买区覆盖现价，按盘中承接执行</td></tr><tr><td>观察池</td><td>光迅科技 002281.SZ</td><td>105.34</td><td>123.07~126.81</td><td>123.07</td><td>120.47</td><td>139.49</td><td>2.00</td><td>pass</td><td>需上破 +16.8% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>常山北明 000158.SZ</td><td>18.48</td><td>14.18~14.61</td><td>14.18</td><td>13.88</td><td>16.07</td><td>2.00</td><td>pass</td><td>回踩 20.9% 到买区才触发</td></tr><tr><td>观察池</td><td>拓维信息 002261.SZ</td><td>27.91</td><td>22.13~22.80</td><td>22.13</td><td>21.66</td><td>25.08</td><td>2.00</td><td>pass</td><td>回踩 18.3% 到买区才触发</td></tr><tr><td>观察池</td><td>证通电子 002197.SZ</td><td>9.39</td><td>6.83~7.03</td><td>6.83</td><td>6.68</td><td>7.73</td><td>2.00</td><td>pass</td><td>回踩 25.1% 到买区才触发</td></tr><tr><td>观察池</td><td>东方电子 000682.SZ</td><td>9.03</td><td>9.82~10.12</td><td>9.82</td><td>9.61</td><td>11.14</td><td>2.00</td><td>pass</td><td>需上破 +8.7% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>国能日新 301162.SZ</td><td>28.62</td><td>32.99~34.00</td><td>32.99</td><td>31.28</td><td>39.44</td><td>2.00</td><td>pass</td><td>需上破 +15.3% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>国电南瑞 600406.SH</td><td>24.40</td><td>23.07~23.53</td><td>23.07</td><td>22.35</td><td>25.09</td><td>1.32</td><td>pass</td><td>回踩 3.6% 到买区才触发</td></tr><tr><td>观察池</td><td>万科Ａ 000002.SZ</td><td>3.15</td><td>3.26~3.35</td><td>3.26</td><td>3.18</td><td>3.69</td><td>2.00</td><td>pass</td><td>需上破 +3.5% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>宁德时代 300750.SZ</td><td>220.00</td><td>254.41~262.16</td><td>254.41</td><td>241.19</td><td>304.10</td><td>2.00</td><td>pass</td><td>需上破 +15.6% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>先导基电 600641.SH</td><td>33.59</td><td>34.91~35.97</td><td>34.91</td><td>34.17</td><td>38.79</td><td>1.57</td><td>pass</td><td>需上破 +3.9% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>祥和实业 603500.SH</td><td>11.53</td><td>9.46~9.75</td><td>9.46</td><td>9.26</td><td>10.73</td><td>2.00</td><td>pass</td><td>回踩 15.4% 到买区才触发</td></tr><tr><td>观察池</td><td>红太阳 000525.SZ</td><td>4.71</td><td>4.37~4.55</td><td>4.37</td><td>4.32</td><td>5.01</td><td>2.00</td><td>pass</td><td>回踩 3.4% 到买区才触发</td></tr><tr><td>B计划</td><td>光迅科技 002281.SZ</td><td>105.34</td><td>123.07~126.81</td><td>123.07</td><td>120.47</td><td>139.49</td><td>2.00</td><td>pass</td><td>需上破 +16.8% 站上买区才成立（不是现在能买）</td></tr><tr><td>B计划</td><td>先导基电 600641.SH</td><td>33.59</td><td>34.91~35.97</td><td>34.91</td><td>34.17</td><td>38.79</td><td>1.57</td><td>pass</td><td>需上破 +3.9% 站上买区才成立（不是现在能买）</td></tr><tr><td>B计划</td><td>万科Ａ 000002.SZ</td><td>3.15</td><td>3.26~3.35</td><td>3.26</td><td>3.18</td><td>3.69</td><td>2.00</td><td>pass</td><td>需上破 +3.5% 站上买区才成立（不是现在能买）</td></tr><tr><td>B计划</td><td>三环集团 300408.SZ</td><td>79.80</td><td>89.97~92.71</td><td>89.97</td><td>85.29</td><td>107.55</td><td>2.00</td><td>pass</td><td>需上破 +12.7% 站上买区才成立（不是现在能买）</td></tr><tr><td>B计划</td><td>双星新材 002585.SZ</td><td>8.67</td><td>9.16~9.44</td><td>9.16</td><td>8.97</td><td>10.38</td><td>2.00</td><td>pass</td><td>需上破 +5.7% 站上买区才成立（不是现在能买）</td></tr></tbody></table></div>
+<h2 id="逐票公式">逐票公式<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#逐票公式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote>
+<p>🚫 <strong>RR_FAIL（不参与开仓）</strong>: 中科磁业 RR=1.14 —— 仅该票 buy_eligibility 禁新买；不污染全局，研究与合法卖出保留</p>
+</blockquote>
+<blockquote>
+<p>buy_eligibility 是 RR 资格而非交易授权；unknown/blocked 不得新买。 D1/引擎差异留审计；合法微调按 D1 三价与实际拟委托价重算。 买区偏离>10%须 derivation_reason；来源不明/证据冲突/显式复核不得新买。 不得借用引擎 RR 代表实际委托价 RR。</p>
+</blockquote>
+<ul>
+<li>000831.SZ: unknown 来源=None 复核=False 原因=EXTERNAL_BUY_ELIGIBILITY</li>
+<li>600259.SH: unknown 来源=None 复核=False 原因=EXTERNAL_BUY_ELIGIBILITY</li>
+<li>000823.SZ: unknown 来源=None 复核=False 原因=EXTERNAL_BUY_ELIGIBILITY</li>
+<li>600111.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>300748.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>301141.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>600392.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>600366.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>603072.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>600980.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>002585.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>300408.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>603186.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>000733.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>002281.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>000158.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>002261.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>002197.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>000682.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>301162.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>600406.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>000002.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>300750.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>600641.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>603500.SH: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>000525.SZ: eligible 来源=engine 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>002281.SZ: blocked 来源=D1 复核=True 原因=RR_FAIL</li>
+<li>600641.SH: eligible 来源=D1 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>000002.SZ: eligible 来源=D1 复核=False 原因=RR_PASS_NOT_TRADE_AUTHORIZATION</li>
+<li>300408.SZ: unknown 来源=D1 复核=True 原因=D1_ENGINE_PRICE_REVIEW_REQUIRED</li>
+<li>002585.SZ: blocked 来源=D1 复核=False 原因=RR_FAIL</li>
+</ul>
+<h3 id="中国稀土-000831sz执行池leader_breakout">中国稀土 000831.SZ（执行池｜leader_breakout）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#中国稀土-000831sz执行池leader_breakout" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 50.48（三者取最高: 买价×(1-5%)=50.48, 熊线×0.99=42.14, MA10×0.99=38.44）</li>
+<li><strong>买区</strong> pivot=max(昨收43.49, 20日高52.35)=52.35; 买区=[pivot×0.995, pivot×(1+1.5%)]; 溢价上限7%</li>
+<li><strong>止盈</strong> 2R目标 = 买53.14 + 2×(买入价-止损2.66) = 58.46</li>
+<li><strong>RR</strong> RR=(58.46-53.14)/(53.14-50.48)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=38.83 ｜ MA50=49.34 ｜ 牛线=41.28 ｜ 熊线=42.56 ｜ 20日高=52.35 ｜ 20日低=35.60</li>
+</ul>
+<h3 id="中稀有色-600259sh执行池trend_pullback_buy">中稀有色 600259.SH（执行池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#中稀有色-600259sh执行池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 61.68（三者取最高: 买价×(1-5%)=61.68, 熊线×0.99=54.79, MA10×0.99=49.80）</li>
+<li><strong>买区</strong> 决策线MA50=63.97, 牛线=53.92; 买区=[min(MA50,牛线)×0.99=63.01, MA50×1.01=64.93]; 最高接受=66.23（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买64.93 + 2×(买入价-止损3.25) = 71.43</li>
+<li><strong>RR</strong> RR=(71.43-64.93)/(64.93-61.68)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=50.30 ｜ MA50=63.97 ｜ 牛线=53.92 ｜ 熊线=55.35 ｜ 20日高=76.26 ｜ 20日低=45.62</li>
+</ul>
+<h3 id="超声电子-000823sz执行池trend_pullback_buy">超声电子 000823.SZ（执行池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#超声电子-000823sz执行池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 19.47（三者取最高: 买价×(1-5%)=19.47, 熊线×0.99=18.42）</li>
+<li><strong>买区</strong> 决策线MA50=20.97 距现价24.24达12.2%(不可达) → 退用MA10=20.09: 买区=[MA10×0.99=19.89, MA10×1.02=20.49]</li>
+<li><strong>止盈</strong> 2R目标 = 买20.49 + 2×(买入价-止损1.02) = 22.53</li>
+<li><strong>RR</strong> RR=(22.53-20.49)/(20.49-19.47)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=20.09 ｜ MA50=20.97 ｜ 牛线=19.52 ｜ 熊线=18.60 ｜ 20日高=24.24 ｜ 20日低=15.85</li>
+</ul>
+<h3 id="北方稀土-600111sh观察池trend_pullback_buy">北方稀土 600111.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#北方稀土-600111sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 33.99（三者取最高: 买价×(1-5%)=33.99, 熊线×0.99=33.15, MA10×0.99=32.04）</li>
+<li><strong>买区</strong> 决策线MA50=35.25, 牛线=33.12; 买区=[min(MA50,牛线)×0.99=34.72, MA50×1.01=35.78]; 最高接受=36.50（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买35.78 + 2×(买入价-止损1.79) = 39.36</li>
+<li><strong>RR</strong> RR=(39.36-35.78)/(35.78-33.99)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=32.36 ｜ MA50=35.25 ｜ 牛线=33.12 ｜ 熊线=33.48 ｜ 20日高=37.38 ｜ 20日低=30.45</li>
+</ul>
+<h3 id="金力永磁-300748sz观察池trend_pullback_buy">金力永磁 300748.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#金力永磁-300748sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=熊线×0.99 → 22.37（三者取最高: 买价×(1-8%)=22.23, 熊线×0.99=22.37, MA10×0.99=21.93）</li>
+<li><strong>买区</strong> 决策线MA50=23.80, 牛线=22.55; 买区=[min(MA50,牛线)×0.99=23.45, MA50×1.01=24.16]; 最高接受=24.64（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 20日高点27.00 低于2R目标27.74 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(27.00-24.16)/(24.16-22.37)=1.59 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=22.15 ｜ MA50=23.80 ｜ 牛线=22.55 ｜ 熊线=22.59 ｜ 20日高=27.00 ｜ 20日低=20.08</li>
+</ul>
+<h3 id="中科磁业-301141sz观察池trend_pullback_buy">中科磁业 301141.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#中科磁业-301141sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-8%) → 32.12（三者取最高: 买价×(1-8%)=32.12, 熊线×0.99=31.57, MA10×0.99=30.51）</li>
+<li><strong>买区</strong> 决策线MA50=34.39, 牛线=31.67; 买区=[min(MA50,牛线)×0.99=33.88, MA50×1.01=34.91]; 最高接受=35.61（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 20日高点38.10 低于2R目标40.49 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(38.10-34.91)/(34.91-32.12)=1.14 → <code>RR_FAIL</code></li>
+<li><strong>技术位</strong> MA10=30.81 ｜ MA50=34.39 ｜ 牛线=31.67 ｜ 熊线=31.89 ｜ 20日高=38.10 ｜ 20日低=27.23</li>
+</ul>
+<h3 id="盛和资源-600392sh观察池trend_pullback_buy">盛和资源 600392.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#盛和资源-600392sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 16.39（三者取最高: 买价×(1-5%)=16.39, 熊线×0.99=14.19, MA10×0.99=13.56）</li>
+<li><strong>买区</strong> 决策线MA50=16.99, 牛线=14.13; 买区=[min(MA50,牛线)×0.99=16.74, MA50×1.01=17.25]; 最高接受=17.59（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买17.25 + 2×(买入价-止损0.86) = 18.97</li>
+<li><strong>RR</strong> RR=(18.97-17.25)/(17.25-16.39)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=13.70 ｜ MA50=16.99 ｜ 牛线=14.13 ｜ 熊线=14.33 ｜ 20日高=16.67 ｜ 20日低=12.52</li>
+</ul>
+<h3 id="宁波韵升-600366sh观察池trend_pullback_buy">宁波韵升 600366.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#宁波韵升-600366sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 9.80（三者取最高: 买价×(1-5%)=9.80, 熊线×0.99=9.27, MA10×0.99=8.96）</li>
+<li><strong>买区</strong> 决策线MA50=10.16, 牛线=9.27; 买区=[min(MA50,牛线)×0.99=10.01, MA50×1.01=10.32]; 最高接受=10.53（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买10.32 + 2×(买入价-止损0.52) = 11.36</li>
+<li><strong>RR</strong> RR=(11.36-10.32)/(10.32-9.80)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=9.05 ｜ MA50=10.16 ｜ 牛线=9.27 ｜ 熊线=9.37 ｜ 20日高=10.44 ｜ 20日低=8.28</li>
+</ul>
+<h3 id="天和磁材-603072sh观察池trend_pullback_buy">天和磁材 603072.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#天和磁材-603072sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 27.20（三者取最高: 买价×(1-5%)=27.20, 熊线×0.99=26.20, MA10×0.99=25.24）</li>
+<li><strong>买区</strong> 决策线MA50=28.21, 牛线=26.10; 买区=[min(MA50,牛线)×0.99=27.79, MA50×1.01=28.63]; 最高接受=29.20（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买28.63 + 2×(买入价-止损1.43) = 31.49</li>
+<li><strong>RR</strong> RR=(31.49-28.63)/(28.63-27.20)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=25.49 ｜ MA50=28.21 ｜ 牛线=26.10 ｜ 熊线=26.46 ｜ 20日高=29.15 ｜ 20日低=23.24</li>
+</ul>
+<h3 id="北矿科技-600980sh观察池trend_pullback_buy">北矿科技 600980.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#北矿科技-600980sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 16.98（三者取最高: 买价×(1-5%)=16.98, 熊线×0.99=16.29, MA10×0.99=15.95）</li>
+<li><strong>买区</strong> 决策线MA50=17.60, 牛线=16.37; 买区=[min(MA50,牛线)×0.99=17.34, MA50×1.01=17.87]; 最高接受=18.23（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买17.87 + 2×(买入价-止损0.89) = 19.65</li>
+<li><strong>RR</strong> RR=(19.65-17.87)/(17.87-16.98)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=16.11 ｜ MA50=17.60 ｜ 牛线=16.37 ｜ 熊线=16.45 ｜ 20日高=18.12 ｜ 20日低=14.52</li>
+</ul>
+<h3 id="双星新材-002585sz观察池trend_pullback_buy">双星新材 002585.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#双星新材-002585sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 8.97（三者取最高: 买价×(1-5%)=8.97, 熊线×0.99=7.60, MA10×0.99=7.40）</li>
+<li><strong>买区</strong> 决策线MA50=9.30, 牛线=7.64; 买区=[min(MA50,牛线)×0.99=9.16, MA50×1.01=9.44]; 最高接受=9.63（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买9.44 + 2×(买入价-止损0.47) = 10.38</li>
+<li><strong>RR</strong> RR=(10.38-9.44)/(9.44-8.97)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=7.48 ｜ MA50=9.30 ｜ 牛线=7.64 ｜ 熊线=7.68 ｜ 20日高=8.82 ｜ 20日低=6.78</li>
+</ul>
+<h3 id="三环集团-300408sz观察池trend_pullback_buy">三环集团 300408.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三环集团-300408sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-8%) → 85.29（三者取最高: 买价×(1-8%)=85.29, 熊线×0.99=68.42, MA10×0.99=67.81）</li>
+<li><strong>买区</strong> 决策线MA50=91.34, 牛线=69.83; 买区=[min(MA50,牛线)×0.99=89.97, MA50×1.01=92.71]; 最高接受=94.56（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买92.71 + 2×(买入价-止损7.42) = 107.55</li>
+<li><strong>RR</strong> RR=(107.55-92.71)/(92.71-85.29)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=68.50 ｜ MA50=91.34 ｜ 牛线=69.83 ｜ 熊线=69.11 ｜ 20日高=85.50 ｜ 20日低=61.58</li>
+</ul>
+<h3 id="华正新材-603186sh观察池trend_pullback_buy">华正新材 603186.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#华正新材-603186sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 166.30（三者取最高: 买价×(1-5%)=166.30, 熊线×0.99=129.12, MA10×0.99=124.89）</li>
+<li><strong>买区</strong> 决策线MA50=172.46, 牛线=130.07; 买区=[min(MA50,牛线)×0.99=169.87, MA50×1.01=175.05]; 最高接受=178.55（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买175.05 + 2×(买入价-止损8.75) = 192.55</li>
+<li><strong>RR</strong> RR=(192.55-175.05)/(175.05-166.30)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=126.15 ｜ MA50=172.46 ｜ 牛线=130.07 ｜ 熊线=130.43 ｜ 20日高=165.15 ｜ 20日低=110.55</li>
+</ul>
+<h3 id="振华科技-000733sz观察池trend_pullback_buy">振华科技 000733.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#振华科技-000733sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 35.19（三者取最高: 买价×(1-5%)=35.19, 熊线×0.99=33.34, MA10×0.99=32.80）</li>
+<li><strong>买区</strong> 决策线MA50=36.49, 牛线=33.55; 买区=[min(MA50,牛线)×0.99=35.94, MA50×1.01=37.04]; 最高接受=37.78（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买37.04 + 2×(买入价-止损1.85) = 40.74</li>
+<li><strong>RR</strong> RR=(40.74-37.04)/(37.04-35.19)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=33.13 ｜ MA50=36.49 ｜ 牛线=33.55 ｜ 熊线=33.68 ｜ 20日高=37.30 ｜ 20日低=30.88</li>
+</ul>
+<h3 id="光迅科技-002281sz观察池trend_pullback_buy">光迅科技 002281.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#光迅科技-002281sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 120.47（三者取最高: 买价×(1-5%)=120.47, 熊线×0.99=87.34, MA10×0.99=85.22）</li>
+<li><strong>买区</strong> 决策线MA50=124.94, 牛线=88.60; 买区=[min(MA50,牛线)×0.99=123.07, MA50×1.01=126.81]; 最高接受=129.35（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买126.81 + 2×(买入价-止损6.34) = 139.49</li>
+<li><strong>RR</strong> RR=(139.49-126.81)/(126.81-120.47)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=86.08 ｜ MA50=124.94 ｜ 牛线=88.60 ｜ 熊线=88.22 ｜ 20日高=112.00 ｜ 20日低=76.43</li>
+</ul>
+<h3 id="常山北明-000158sz观察池trend_pullback_buy">常山北明 000158.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#常山北明-000158sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 13.88（三者取最高: 买价×(1-5%)=13.88, 熊线×0.99=12.47）</li>
+<li><strong>买区</strong> 决策线MA50=12.39 距现价18.48达32.3%(不可达) → 退用MA10=14.32: 买区=[MA10×0.99=14.18, MA10×1.02=14.61]</li>
+<li><strong>止盈</strong> 2R目标 = 买14.61 + 2×(买入价-止损0.73) = 16.07</li>
+<li><strong>RR</strong> RR=(16.07-14.61)/(14.61-13.88)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=14.32 ｜ MA50=12.39 ｜ 牛线=13.64 ｜ 熊线=12.60 ｜ 20日高=18.48 ｜ 20日低=10.30</li>
+</ul>
+<h3 id="拓维信息-002261sz观察池trend_pullback_buy">拓维信息 002261.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#拓维信息-002261sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 21.66（三者取最高: 买价×(1-5%)=21.66, 熊线×0.99=21.44）</li>
+<li><strong>买区</strong> 决策线MA50=22.67 距现价27.91达18.0%(不可达) → 退用MA10=22.35: 买区=[MA10×0.99=22.13, MA10×1.02=22.80]</li>
+<li><strong>止盈</strong> 2R目标 = 买22.80 + 2×(买入价-止损1.14) = 25.08</li>
+<li><strong>RR</strong> RR=(25.08-22.80)/(22.80-21.66)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=22.35 ｜ MA50=22.67 ｜ 牛线=22.37 ｜ 熊线=21.66 ｜ 20日高=27.91 ｜ 20日低=18.54</li>
+</ul>
+<h3 id="证通电子-002197sz观察池trend_pullback_buy">证通电子 002197.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#证通电子-002197sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 6.68（三者取最高: 买价×(1-5%)=6.68, 熊线×0.99=6.04）</li>
+<li><strong>买区</strong> 决策线MA50=6.19 距现价9.39达33.4%(不可达) → 退用MA10=6.89: 买区=[MA10×0.99=6.83, MA10×1.02=7.03]</li>
+<li><strong>止盈</strong> 2R目标 = 买7.03 + 2×(买入价-止损0.35) = 7.73</li>
+<li><strong>RR</strong> RR=(7.73-7.03)/(7.03-6.68)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=6.89 ｜ MA50=6.19 ｜ 牛线=6.68 ｜ 熊线=6.10 ｜ 20日高=9.39 ｜ 20日低=5.18</li>
+</ul>
+<h3 id="东方电子-000682sz观察池trend_pullback_buy">东方电子 000682.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#东方电子-000682sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 9.61（三者取最高: 买价×(1-5%)=9.61, 熊线×0.99=9.26, MA10×0.99=8.92）</li>
+<li><strong>买区</strong> 决策线MA50=9.97, 牛线=9.21; 买区=[min(MA50,牛线)×0.99=9.82, MA50×1.01=10.12]; 最高接受=10.32（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买10.12 + 2×(买入价-止损0.51) = 11.14</li>
+<li><strong>RR</strong> RR=(11.14-10.12)/(10.12-9.61)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=9.01 ｜ MA50=9.97 ｜ 牛线=9.21 ｜ 熊线=9.36 ｜ 20日高=10.53 ｜ 20日低=8.35</li>
+</ul>
+<h3 id="国能日新-301162sz观察池trend_pullback_buy">国能日新 301162.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#国能日新-301162sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-8%) → 31.28（三者取最高: 买价×(1-8%)=31.28, 熊线×0.99=29.48, MA10×0.99=27.83）</li>
+<li><strong>买区</strong> 决策线MA50=33.50, 牛线=29.06; 买区=[min(MA50,牛线)×0.99=32.99, MA50×1.01=34.00]; 最高接受=34.68（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买34.00 + 2×(买入价-止损2.72) = 39.44</li>
+<li><strong>RR</strong> RR=(39.44-34.00)/(34.00-31.28)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=28.12 ｜ MA50=33.50 ｜ 牛线=29.06 ｜ 熊线=29.78 ｜ 20日高=35.28 ｜ 20日低=25.48</li>
+</ul>
+<h3 id="国电南瑞-600406sh观察池trend_pullback_buy">国电南瑞 600406.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#国电南瑞-600406sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 22.35（三者取最高: 买价×(1-5%)=22.35）</li>
+<li><strong>买区</strong> 决策线MA50=23.30, 牛线=24.38; 买区=[min(MA50,牛线)×0.99=23.07, MA50×1.01=23.53]; 最高接受=24.00</li>
+<li><strong>止盈</strong> 20日高点25.09 低于2R目标25.89 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(25.09-23.53)/(23.53-22.35)=1.32 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=24.69 ｜ MA50=23.30 ｜ 牛线=24.38 ｜ 熊线=24.25 ｜ 20日高=25.09 ｜ 20日低=22.82</li>
+</ul>
+<h3 id="万科ａ-000002sz观察池trend_pullback_buy">万科Ａ 000002.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#万科ａ-000002sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 3.18（三者取最高: 买价×(1-5%)=3.18, 熊线×0.99=2.93, MA10×0.99=2.84）</li>
+<li><strong>买区</strong> 决策线MA50=3.31, 牛线=2.92; 买区=[min(MA50,牛线)×0.99=3.26, MA50×1.01=3.35]; 最高接受=3.42（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买3.35 + 2×(买入价-止损0.17) = 3.69</li>
+<li><strong>RR</strong> RR=(3.69-3.35)/(3.35-3.18)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=2.87 ｜ MA50=3.31 ｜ 牛线=2.92 ｜ 熊线=2.96 ｜ 20日高=3.35 ｜ 20日低=2.69</li>
+</ul>
+<h3 id="宁德时代-300750sz观察池trend_pullback_buy">宁德时代 300750.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#宁德时代-300750sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-8%) → 241.19（三者取最高: 买价×(1-8%)=241.19, 熊线×0.99=230.44, MA10×0.99=220.32）</li>
+<li><strong>买区</strong> 决策线MA50=258.29, 牛线=227.18; 买区=[min(MA50,牛线)×0.99=254.41, MA50×1.01=262.16]; 最高接受=267.40（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买262.16 + 2×(买入价-止损20.97) = 304.10</li>
+<li><strong>RR</strong> RR=(304.10-262.16)/(262.16-241.19)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=222.55 ｜ MA50=258.29 ｜ 牛线=227.18 ｜ 熊线=232.77 ｜ 20日高=272.19 ｜ 20日低=200.16</li>
+</ul>
+<h3 id="先导基电-600641sh观察池trend_pullback_buy">先导基电 600641.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#先导基电-600641sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 34.17（三者取最高: 买价×(1-5%)=34.17, 熊线×0.99=29.50, MA10×0.99=28.09）</li>
+<li><strong>买区</strong> 决策线MA50=35.44, 牛线=29.68; 买区=[min(MA50,牛线)×0.99=34.91, MA50×1.01=35.97]; 最高接受=36.69（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 20日高点38.79 低于2R目标39.57 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(38.79-35.97)/(35.97-34.17)=1.57 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=28.38 ｜ MA50=35.44 ｜ 牛线=29.68 ｜ 熊线=29.80 ｜ 20日高=38.79 ｜ 20日低=24.68</li>
+</ul>
+<h3 id="祥和实业-603500sh观察池trend_pullback_buy">祥和实业 603500.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#祥和实业-603500sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 9.26（三者取最高: 买价×(1-5%)=9.26）</li>
+<li><strong>买区</strong> 决策线MA50=10.05 距现价11.53达12.0%(不可达) → 退用MA10=9.55: 买区=[MA10×0.99=9.46, MA10×1.02=9.75]</li>
+<li><strong>止盈</strong> 2R目标 = 买9.75 + 2×(买入价-止损0.49) = 10.73</li>
+<li><strong>RR</strong> RR=(10.73-9.75)/(9.75-9.26)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=9.55 ｜ MA50=10.05 ｜ 牛线=9.92 ｜ 熊线=9.90 ｜ 20日高=11.71 ｜ 20日低=8.30</li>
+</ul>
+<h3 id="红太阳-000525sz观察池trend_pullback_buy">红太阳 000525.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#红太阳-000525sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 4.32（三者取最高: 买价×(1-5%)=4.32, MA10×0.99=4.18）</li>
+<li><strong>买区</strong> 决策线MA50=4.50, 牛线=4.41; 买区=[min(MA50,牛线)×0.99=4.37, MA50×1.01=4.55]; 最高接受=4.64</li>
+<li><strong>止盈</strong> 2R目标 = 买4.55 + 2×(买入价-止损0.23) = 5.01</li>
+<li><strong>RR</strong> RR=(5.01-4.55)/(4.55-4.32)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=4.22 ｜ MA50=4.50 ｜ 牛线=4.41 ｜ 熊线=4.49 ｜ 20日高=5.87 ｜ 20日低=3.85</li>
+</ul>
+<h3 id="光迅科技-002281szb计划trend_pullback_buy">光迅科技 002281.SZ（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#光迅科技-002281szb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 120.47（三者取最高: 买价×(1-5%)=120.47, 熊线×0.99=87.34, MA10×0.99=85.22）</li>
+<li><strong>买区</strong> 决策线MA50=124.94, 牛线=88.60; 买区=[min(MA50,牛线)×0.99=123.07, MA50×1.01=126.81]; 最高接受=129.35（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买126.81 + 2×(买入价-止损6.34) = 139.49</li>
+<li><strong>RR</strong> RR=(139.49-126.81)/(126.81-120.47)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=86.08 ｜ MA50=124.94 ｜ 牛线=88.60 ｜ 熊线=88.22 ｜ 20日高=112.00 ｜ 20日低=76.43</li>
+</ul>
+<h3 id="先导基电-600641shb计划trend_pullback_buy">先导基电 600641.SH（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#先导基电-600641shb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 34.17（三者取最高: 买价×(1-5%)=34.17, 熊线×0.99=29.50, MA10×0.99=28.09）</li>
+<li><strong>买区</strong> 决策线MA50=35.44, 牛线=29.68; 买区=[min(MA50,牛线)×0.99=34.91, MA50×1.01=35.97]; 最高接受=36.69（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 20日高点38.79 低于2R目标39.57 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(38.79-35.97)/(35.97-34.17)=1.57 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=28.38 ｜ MA50=35.44 ｜ 牛线=29.68 ｜ 熊线=29.80 ｜ 20日高=38.79 ｜ 20日低=24.68</li>
+</ul>
+<h3 id="万科ａ-000002szb计划trend_pullback_buy">万科Ａ 000002.SZ（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#万科ａ-000002szb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 3.18（三者取最高: 买价×(1-5%)=3.18, 熊线×0.99=2.93, MA10×0.99=2.84）</li>
+<li><strong>买区</strong> 决策线MA50=3.31, 牛线=2.92; 买区=[min(MA50,牛线)×0.99=3.26, MA50×1.01=3.35]; 最高接受=3.42（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买3.35 + 2×(买入价-止损0.17) = 3.69</li>
+<li><strong>RR</strong> RR=(3.69-3.35)/(3.35-3.18)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=2.87 ｜ MA50=3.31 ｜ 牛线=2.92 ｜ 熊线=2.96 ｜ 20日高=3.35 ｜ 20日低=2.69</li>
+</ul>
+<h3 id="三环集团-300408szb计划trend_pullback_buy">三环集团 300408.SZ（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三环集团-300408szb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-8%) → 85.29（三者取最高: 买价×(1-8%)=85.29, 熊线×0.99=68.42, MA10×0.99=67.81）</li>
+<li><strong>买区</strong> 决策线MA50=91.34, 牛线=69.83; 买区=[min(MA50,牛线)×0.99=89.97, MA50×1.01=92.71]; 最高接受=94.56（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买92.71 + 2×(买入价-止损7.42) = 107.55</li>
+<li><strong>RR</strong> RR=(107.55-92.71)/(92.71-85.29)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=68.50 ｜ MA50=91.34 ｜ 牛线=69.83 ｜ 熊线=69.11 ｜ 20日高=85.50 ｜ 20日低=61.58</li>
+</ul>
+<h3 id="双星新材-002585szb计划trend_pullback_buy">双星新材 002585.SZ（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#双星新材-002585szb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=买价×(1-5%) → 8.97（三者取最高: 买价×(1-5%)=8.97, 熊线×0.99=7.60, MA10×0.99=7.40）</li>
+<li><strong>买区</strong> 决策线MA50=9.30, 牛线=7.64; 买区=[min(MA50,牛线)×0.99=9.16, MA50×1.01=9.44]; 最高接受=9.63（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买9.44 + 2×(买入价-止损0.47) = 10.38</li>
+<li><strong>RR</strong> RR=(10.38-9.44)/(9.44-8.97)=2.0 → <code>pass</code></li>
+<li><strong>技术位</strong> MA10=7.48 ｜ MA50=9.30 ｜ 牛线=7.64 ｜ 熊线=7.68 ｜ 20日高=8.82 ｜ 20日低=6.78</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-1136" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#20261202-价位推导明细规则引擎非模型拍价" data-for="20261202-价位推导明细规则引擎非模型拍价">20261202 价位推导明细（规则引擎，非模型拍价）</a></li><li class="depth-1"><a href="#逐票公式" data-for="逐票公式">逐票公式</a></li><li class="depth-2"><a href="#中国稀土-000831sz执行池leader_breakout" data-for="中国稀土-000831sz执行池leader_breakout">中国稀土 000831.SZ（执行池｜leader_breakout）</a></li><li class="depth-2"><a href="#中稀有色-600259sh执行池trend_pullback_buy" data-for="中稀有色-600259sh执行池trend_pullback_buy">中稀有色 600259.SH（执行池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#超声电子-000823sz执行池trend_pullback_buy" data-for="超声电子-000823sz执行池trend_pullback_buy">超声电子 000823.SZ（执行池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#北方稀土-600111sh观察池trend_pullback_buy" data-for="北方稀土-600111sh观察池trend_pullback_buy">北方稀土 600111.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#金力永磁-300748sz观察池trend_pullback_buy" data-for="金力永磁-300748sz观察池trend_pullback_buy">金力永磁 300748.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#中科磁业-301141sz观察池trend_pullback_buy" data-for="中科磁业-301141sz观察池trend_pullback_buy">中科磁业 301141.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#盛和资源-600392sh观察池trend_pullback_buy" data-for="盛和资源-600392sh观察池trend_pullback_buy">盛和资源 600392.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#宁波韵升-600366sh观察池trend_pullback_buy" data-for="宁波韵升-600366sh观察池trend_pullback_buy">宁波韵升 600366.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#天和磁材-603072sh观察池trend_pullback_buy" data-for="天和磁材-603072sh观察池trend_pullback_buy">天和磁材 603072.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#北矿科技-600980sh观察池trend_pullback_buy" data-for="北矿科技-600980sh观察池trend_pullback_buy">北矿科技 600980.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#双星新材-002585sz观察池trend_pullback_buy" data-for="双星新材-002585sz观察池trend_pullback_buy">双星新材 002585.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#三环集团-300408sz观察池trend_pullback_buy" data-for="三环集团-300408sz观察池trend_pullback_buy">三环集团 300408.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#华正新材-603186sh观察池trend_pullback_buy" data-for="华正新材-603186sh观察池trend_pullback_buy">华正新材 603186.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#振华科技-000733sz观察池trend_pullback_buy" data-for="振华科技-000733sz观察池trend_pullback_buy">振华科技 000733.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#光迅科技-002281sz观察池trend_pullback_buy" data-for="光迅科技-002281sz观察池trend_pullback_buy">光迅科技 002281.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#常山北明-000158sz观察池trend_pullback_buy" data-for="常山北明-000158sz观察池trend_pullback_buy">常山北明 000158.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#拓维信息-002261sz观察池trend_pullback_buy" data-for="拓维信息-002261sz观察池trend_pullback_buy">拓维信息 002261.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#证通电子-002197sz观察池trend_pullback_buy" data-for="证通电子-002197sz观察池trend_pullback_buy">证通电子 002197.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#东方电子-000682sz观察池trend_pullback_buy" data-for="东方电子-000682sz观察池trend_pullback_buy">东方电子 000682.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#国能日新-301162sz观察池trend_pullback_buy" data-for="国能日新-301162sz观察池trend_pullback_buy">国能日新 301162.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#国电南瑞-600406sh观察池trend_pullback_buy" data-for="国电南瑞-600406sh观察池trend_pullback_buy">国电南瑞 600406.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#万科ａ-000002sz观察池trend_pullback_buy" data-for="万科ａ-000002sz观察池trend_pullback_buy">万科Ａ 000002.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#宁德时代-300750sz观察池trend_pullback_buy" data-for="宁德时代-300750sz观察池trend_pullback_buy">宁德时代 300750.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#先导基电-600641sh观察池trend_pullback_buy" data-for="先导基电-600641sh观察池trend_pullback_buy">先导基电 600641.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#祥和实业-603500sh观察池trend_pullback_buy" data-for="祥和实业-603500sh观察池trend_pullback_buy">祥和实业 603500.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#红太阳-000525sz观察池trend_pullback_buy" data-for="红太阳-000525sz观察池trend_pullback_buy">红太阳 000525.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#光迅科技-002281szb计划trend_pullback_buy" data-for="光迅科技-002281szb计划trend_pullback_buy">光迅科技 002281.SZ（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#先导基电-600641shb计划trend_pullback_buy" data-for="先导基电-600641shb计划trend_pullback_buy">先导基电 600641.SH（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#万科ａ-000002szb计划trend_pullback_buy" data-for="万科ａ-000002szb计划trend_pullback_buy">万科Ａ 000002.SZ（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#三环集团-300408szb计划trend_pullback_buy" data-for="三环集团-300408szb计划trend_pullback_buy">三环集团 300408.SZ（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#双星新材-002585szb计划trend_pullback_buy" data-for="双星新材-002585szb计划trend_pullback_buy">双星新材 002585.SZ（B计划｜trend_pullback_buy）</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-0" class="overflow"><li><a href="../../未命名.base" class="internal">未命名</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-509bcb48.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-171b89dc.js" type="module" data-persist="true"></script></html>

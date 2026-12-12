@@ -1,0 +1,106 @@
+{
+  "schema_version": "yizi_predict_v1",
+  "data_date": "20261209",
+  "next_day": "20261210",
+  "generated_at": "2026-12-09T22:00:29+08:00",
+  "n_total": 53,
+  "n_candidates": 5,
+  "candidates": [
+    {
+      "ts_code": "000721.SZ",
+      "name": "西安饮食",
+      "industry": "酒店餐饮",
+      "theme": "",
+      "limit_times": 3,
+      "fd_amount_yi": 1.06,
+      "pct_chg": 10.06,
+      "first_time": "92500",
+      "open_times": 0,
+      "float_mv_yi": 38.7,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=1.1亿 (一字率19%)"
+      ]
+    },
+    {
+      "ts_code": "601579.SH",
+      "name": "会稽山",
+      "industry": "非白酒",
+      "theme": "白酒概念、新消费",
+      "limit_times": 3,
+      "fd_amount_yi": 0.15,
+      "pct_chg": 9.99,
+      "first_time": "145528",
+      "open_times": 1,
+      "float_mv_yi": 127.7,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.1亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "603040.SH",
+      "name": "新坐标",
+      "industry": "汽车零部件",
+      "theme": "冷锻工艺概念",
+      "limit_times": 3,
+      "fd_amount_yi": 0.14,
+      "pct_chg": 10.0,
+      "first_time": "95756",
+      "open_times": 3,
+      "float_mv_yi": 95.1,
+      "prob_yizi": 28.3,
+      "prob_up": 38.0,
+      "rank": "重点关注",
+      "evidence": [
+        "连板=3 (一字率28%)",
+        "封单=0.1亿 (一字率12%)"
+      ]
+    },
+    {
+      "ts_code": "000066.SZ",
+      "name": "中国长城",
+      "industry": "计算机设",
+      "theme": "",
+      "limit_times": 1,
+      "fd_amount_yi": 4.26,
+      "pct_chg": 10.02,
+      "first_time": "133715",
+      "open_times": 0,
+      "float_mv_yi": 471.3,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=4.3亿 (一字率32%)"
+      ]
+    },
+    {
+      "ts_code": "001255.SZ",
+      "name": "博菲电气",
+      "industry": "塑料",
+      "theme": "",
+      "limit_times": 1,
+      "fd_amount_yi": 4.2,
+      "pct_chg": 10.0,
+      "first_time": "93318",
+      "open_times": 0,
+      "float_mv_yi": 23.7,
+      "prob_yizi": 15.3,
+      "prob_up": 27.4,
+      "rank": "观察",
+      "evidence": [
+        "连板=1 (一字率7%)",
+        "封单=4.2亿 (一字率32%)"
+      ]
+    }
+  ],
+  "summary": "T-1 涨停53只，筛出 5 只次日一字候选。因子: 连板数+封单额（回测一字率 7%-32%）。3连板+封单≥1.5亿 = 一字率~35%，可重点排隔夜单；T字板归一字处理。"
+}

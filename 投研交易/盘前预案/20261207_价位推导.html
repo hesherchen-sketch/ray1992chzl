@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>20261207_价位推导</title><meta charset="utf-8"/><link rel="preload" href="../../index-5a23ce28.css" as="style"/><link rel="preload" href="../../prescript-2bfc6315.js" as="script"/><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted Grotesk:wght@400;700&amp;family=Source Sans Pro:ital,wght@0,400;0,600;1,400;1,600&amp;family=IBM Plex Mono:wght@400;600&amp;display=swap"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="沧海巨浪"/><meta property="og:title" content="20261207_价位推导"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="20261207_价位推导"/><meta name="twitter:description" content="20261207 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ price_levels@2.1-20261207 ｜ 止损=以触发价（唯一买入价）为基准，动态区间主板 -3%-6% / 20cm -4%-8%；买区=触发价下方 2%（跌破作废线≠买入价）；止盈=2R 或前高压制。 分组票现价买区(成交区)触发=买入价跌破作废止损止盈RR贴跌停判定买区关系执行池中国长城 000066.SZ14.1713.47~13.7413.7413.0413.0515.122.00pass回踩 3.0% 到买区才触发执行池格尔软件 603232.SH19..."/><meta property="og:description" content="20261207 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ price_levels@2.1-20261207 ｜ 止损=以触发价（唯一买入价）为基准，动态区间主板 -3%-6% / 20cm -4%-8%；买区=触发价下方 2%（跌破作废线≠买入价）；止盈=2R 或前高压制。 分组票现价买区(成交区)触发=买入价跌破作废止损止盈RR贴跌停判定买区关系执行池中国长城 000066.SZ14.1713.47~13.7413.7413.0413.0515.122.00pass回踩 3.0% 到买区才触发执行池格尔软件 603232.SH19..."/><meta property="og:image:alt" content="20261207 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ price_levels@2.1-20261207 ｜ 止损=以触发价（唯一买入价）为基准，动态区间主板 -3%-6% / 20cm -4%-8%；买区=触发价下方 2%（跌破作废线≠买入价）；止盈=2R 或前高压制。 分组票现价买区(成交区)触发=买入价跌破作废止损止盈RR贴跌停判定买区关系执行池中国长城 000066.SZ14.1713.47~13.7413.7413.0413.0515.122.00pass回踩 3.0% 到买区才触发执行池格尔软件 603232.SH19..."/><meta property="og:image" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta property="og:image:url" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta name="twitter:image" content="https://hesherchen-sketch.github.io/ray1992chzl/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="hesherchen-sketch.github.io/ray1992chzl"/><meta property="og:url" content="https://hesherchen-sketch.github.io/ray1992chzl/投研交易/盘前预案/20261207_价位推导"/><meta property="twitter:url" content="https://hesherchen-sketch.github.io/ray1992chzl/投研交易/盘前预案/20261207_价位推导"/><link rel="icon" href="../../static/icon.png"/><meta name="description" content="20261207 价位推导明细（规则引擎，非模型拍价） 引擎: src/plan/price_levels.py ｜ price_levels@2.1-20261207 ｜ 止损=以触发价（唯一买入价）为基准，动态区间主板 -3%-6% / 20cm -4%-8%；买区=触发价下方 2%（跌破作废线≠买入价）；止盈=2R 或前高压制。 分组票现价买区(成交区)触发=买入价跌破作废止损止盈RR贴跌停判定买区关系执行池中国长城 000066.SZ14.1713.47~13.7413.7413.0413.0515.122.00pass回踩 3.0% 到买区才触发执行池格尔软件 603232.SH19..."/><meta name="generator" content="Quartz"/><link href="../../index-5a23ce28.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-735924e0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-589c1cea.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-bbc3f7c0.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-2911f5d1.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-e427079e.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-53b25b2b.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-c93c6a44.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-8a06014f.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-77d6a441.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-6ee21cee.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-1ea6ad18.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-34bdfded.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-788c9ca3.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-642859cd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-4abc06bd.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-274a3dfe.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-94cb6c84.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-58d5ff56.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../component-7262b5a7.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-11d41004.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-26a99b87.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-a5c806d2.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-6bd36952.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-9857b007.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="../../static/resource-style-d3a1a224.css" rel="stylesheet" type="text/css" data-persist="true"/><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="../../prescript-2bfc6315.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("../../static/contentIndex.json").then(data => data.json())</script><link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted%20Grotesk%3Awght%40400%3B700&amp;family=Source%20Sans%20Pro%3Aital%2Cwght%400%2C400%3B0%2C600%3B1%2C400%3B1%2C600&amp;family=IBM%20Plex%20Mono%3Awght%40400%3B600&amp;display=swap"/></head><body data-slug="投研交易/盘前预案/20261207_价位推导" data-basepath="/ray1992chzl"><div id="quartz-root" class="page" data-frame="default"><div id="quartz-body"><div class="left sidebar"><h2 class="page-title"><a href="../..">沧海巨浪</a></h2><div class="mobile-only"><div class="spacer"></div></div><div class="flex-component" style="flex-direction: row; flex-wrap: nowrap; gap: 0.5rem;"><div style="flex-grow: 1; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><div class="search"><button class="search-button" aria-label="搜索" aria-expanded="false"><svg role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.9 19.7"><title>Search</title><g class="search-path" fill="none"><path stroke-linecap="square" d="M18.5 18.3l-5.4-5.4"></path><circle cx="8" cy="8" r="7"></circle></g></svg><p>搜索</p></button><div class="search-container"><div class="search-space"><input autocomplete="off" class="search-bar" name="search" type="text" aria-label="搜索内容..." placeholder="搜索内容..."/><div class="search-layout" data-preview="true" data-field-priority="[&quot;title&quot;,&quot;content&quot;,&quot;tags&quot;]"></div></div></div></div></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="darkmode" aria-label="暗色模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="dayIcon" x="0px" y="0px" viewBox="0 0 35 35" style="enable-background:new 0 0 35 35" xml:space="preserve" aria-label="暗色模式"><title>暗色模式</title><path d="M6,17.5C6,16.672,5.328,16,4.5,16h-3C0.672,16,0,16.672,0,17.5    S0.672,19,1.5,19h3C5.328,19,6,18.328,6,17.5z M7.5,26c-0.414,0-0.789,0.168-1.061,0.439l-2,2C4.168,28.711,4,29.086,4,29.5    C4,30.328,4.671,31,5.5,31c0.414,0,0.789-0.168,1.06-0.44l2-2C8.832,28.289,9,27.914,9,27.5C9,26.672,8.329,26,7.5,26z M17.5,6    C18.329,6,19,5.328,19,4.5v-3C19,0.672,18.329,0,17.5,0S16,0.672,16,1.5v3C16,5.328,16.671,6,17.5,6z M27.5,9    c0.414,0,0.789-0.168,1.06-0.439l2-2C30.832,6.289,31,5.914,31,5.5C31,4.672,30.329,4,29.5,4c-0.414,0-0.789,0.168-1.061,0.44    l-2,2C26.168,6.711,26,7.086,26,7.5C26,8.328,26.671,9,27.5,9z M6.439,8.561C6.711,8.832,7.086,9,7.5,9C8.328,9,9,8.328,9,7.5    c0-0.414-0.168-0.789-0.439-1.061l-2-2C6.289,4.168,5.914,4,5.5,4C4.672,4,4,4.672,4,5.5c0,0.414,0.168,0.789,0.439,1.06    L6.439,8.561z M33.5,16h-3c-0.828,0-1.5,0.672-1.5,1.5s0.672,1.5,1.5,1.5h3c0.828,0,1.5-0.672,1.5-1.5S34.328,16,33.5,16z     M28.561,26.439C28.289,26.168,27.914,26,27.5,26c-0.828,0-1.5,0.672-1.5,1.5c0,0.414,0.168,0.789,0.439,1.06l2,2    C28.711,30.832,29.086,31,29.5,31c0.828,0,1.5-0.672,1.5-1.5c0-0.414-0.168-0.789-0.439-1.061L28.561,26.439z M17.5,29    c-0.829,0-1.5,0.672-1.5,1.5v3c0,0.828,0.671,1.5,1.5,1.5s1.5-0.672,1.5-1.5v-3C19,29.672,18.329,29,17.5,29z M17.5,7    C11.71,7,7,11.71,7,17.5S11.71,28,17.5,28S28,23.29,28,17.5S23.29,7,17.5,7z M17.5,25c-4.136,0-7.5-3.364-7.5-7.5    c0-4.136,3.364-7.5,7.5-7.5c4.136,0,7.5,3.364,7.5,7.5C25,21.636,21.636,25,17.5,25z"></path></svg><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="nightIcon" x="0px" y="0px" viewBox="0 0 100 100" style="enable-background:new 0 0 100 100" xml:space="preserve" aria-label="亮色模式"><title>亮色模式</title><path d="M96.76,66.458c-0.853-0.852-2.15-1.064-3.23-0.534c-6.063,2.991-12.858,4.571-19.655,4.571  C62.022,70.495,50.88,65.88,42.5,57.5C29.043,44.043,25.658,23.536,34.076,6.47c0.532-1.08,0.318-2.379-0.534-3.23  c-0.851-0.852-2.15-1.064-3.23-0.534c-4.918,2.427-9.375,5.619-13.246,9.491c-9.447,9.447-14.65,22.008-14.65,35.369  c0,13.36,5.203,25.921,14.65,35.368s22.008,14.65,35.368,14.65c13.361,0,25.921-5.203,35.369-14.65  c3.872-3.871,7.064-8.328,9.491-13.246C97.826,68.608,97.611,67.309,96.76,66.458z"></path></svg></button></div><div style="flex-grow: 0; flex-shrink: 1; flex-basis: auto; order: 0; align-self: center; justify-self: center;"><button class="readermode" aria-label="阅读模式"><svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" class="readerIcon" fill="currentColor" stroke="currentColor" stroke-width="0.2" stroke-linecap="round" stroke-linejoin="round" width="64px" height="64px" viewBox="0 0 24 24" aria-label="阅读模式"><title>阅读模式</title><g transform="translate(-1.8, -1.8) scale(1.15, 1.2)"><path d="M8.9891247,2.5 C10.1384702,2.5 11.2209868,2.96705384 12.0049645,3.76669482 C12.7883914,2.96705384 13.8709081,2.5 15.0202536,2.5 L18.7549359,2.5 C19.1691495,2.5 19.5049359,2.83578644 19.5049359,3.25 L19.5046891,4.004 L21.2546891,4.00457396 C21.6343849,4.00457396 21.9481801,4.28672784 21.9978425,4.6528034 L22.0046891,4.75457396 L22.0046891,20.25 C22.0046891,20.6296958 21.7225353,20.943491 21.3564597,20.9931534 L21.2546891,21 L2.75468914,21 C2.37499337,21 2.06119817,20.7178461 2.01153575,20.3517706 L2.00468914,20.25 L2.00468914,4.75457396 C2.00468914,4.37487819 2.28684302,4.061083 2.65291858,4.01142057 L2.75468914,4.00457396 L4.50368914,4.004 L4.50444233,3.25 C4.50444233,2.87030423 4.78659621,2.55650904 5.15267177,2.50684662 L5.25444233,2.5 L8.9891247,2.5 Z M4.50368914,5.504 L3.50468914,5.504 L3.50468914,19.5 L10.9478955,19.4998273 C10.4513189,18.9207296 9.73864328,18.5588115 8.96709342,18.5065584 L8.77307039,18.5 L5.25444233,18.5 C4.87474657,18.5 4.56095137,18.2178461 4.51128895,17.8517706 L4.50444233,17.75 L4.50368914,5.504 Z M19.5049359,17.75 C19.5049359,18.1642136 19.1691495,18.5 18.7549359,18.5 L15.2363079,18.5 C14.3910149,18.5 13.5994408,18.8724714 13.0614828,19.4998273 L20.5046891,19.5 L20.5046891,5.504 L19.5046891,5.504 L19.5049359,17.75 Z M18.0059359,3.999 L15.0202536,4 L14.8259077,4.00692283 C13.9889509,4.06666544 13.2254227,4.50975805 12.7549359,5.212 L12.7549359,17.777 L12.7782651,17.7601316 C13.4923805,17.2719483 14.3447024,17 15.2363079,17 L18.0059359,16.999 L18.0056891,4.798 L18.0033792,4.75457396 L18.0056891,4.71 L18.0059359,3.999 Z M8.9891247,4 L6.00368914,3.999 L6.00599909,4.75457396 L6.00599909,4.75457396 L6.00368914,4.783 L6.00368914,16.999 L8.77307039,17 C9.57551536,17 10.3461406,17.2202781 11.0128313,17.6202194 L11.2536891,17.776 L11.2536891,5.211 C10.8200889,4.56369974 10.1361548,4.13636104 9.37521067,4.02745763 L9.18347055,4.00692283 L8.9891247,4 Z"></path></g></svg></button></div></div><div class="explorer nav-files-container" data-behavior="link" data-collapsed="collapsed" data-savestate="true" data-data-fns="{&quot;order&quot;:[&quot;filter&quot;,&quot;map&quot;,&quot;sort&quot;],&quot;sortFn&quot;:&quot;(a2, b2) => {\n    if (!a2.isFolder &amp;&amp; !b2.isFolder || a2.isFolder &amp;&amp; b2.isFolder) {\n      return (a2.displayName || \&quot;\&quot;).localeCompare(b2.displayName || \&quot;\&quot;, void 0, {\n        numeric: true,\n        sensitivity: \&quot;base\&quot;\n      });\n    }\n    if (!a2.isFolder &amp;&amp; b2.isFolder) {\n      return 1;\n    }\n    return -1;\n  }&quot;,&quot;filterFn&quot;:&quot;(node) => node.slugSegment !== \&quot;tags\&quot;&quot;,&quot;mapFn&quot;:&quot;(node) => {\n    return node;\n  }&quot;}"><button type="button" class="explorer-toggle mobile-explorer hide-until-loaded" data-mobile="true" aria-controls="explorer-1165" aria-label="探索"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide-menu"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button><button type="button" class="title-button explorer-toggle desktop-explorer" data-mobile="false" aria-expanded="true"><h2>探索</h2><svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><div id="explorer-1165" class="explorer-content" aria-expanded="false" role="group"><ul class="explorer-ul overflow" id="list-0"><li class="overflow-end"></li></ul></div><template id="template-file"><li><a href="#" class="nav-file-title tree-item-self"></a></li></template><template id="template-folder"><li><div class="folder-container nav-folder-title tree-item-self"><svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="5 8 14 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="folder-icon nav-folder-collapse-indicator collapse-icon"><polyline points="6 9 12 15 18 9"></polyline></svg><div><button class="folder-button"><span class="folder-title"></span></button></div></div><div class="folder-outer"><ul class="content tree-item-children"></ul></div></li></template></div></div><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="../../">Home</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../投研交易/">投研交易</a><p> ❯ </p></div><div class="breadcrumb-element"><a href="../../投研交易/盘前预案/">盘前预案</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>20261207_价位推导</a></div></nav><h1 class="article-title">20261207_价位推导</h1><p show-comma="true" class="content-meta"><time datetime="2026-12-07T10:00:31.000Z">2026年12月07日</time><span>21分钟阅读</span></p></div></div><article class="popover-hint"><div class="markdown-preview-view markdown-rendered"><h1 id="20261207-价位推导明细规则引擎非模型拍价">20261207 价位推导明细（规则引擎，非模型拍价）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#20261207-价位推导明细规则引擎非模型拍价" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h1>
+<blockquote>
+<p>引擎: <code>src/plan/price_levels.py</code> ｜ <strong>price_levels@2.1-20261207</strong> ｜ 止损=以触发价（唯一买入价）为基准，动态区间主板 -3%<del>-6% / 20cm -4%</del>-8%；买区=触发价下方 2%（跌破作废线≠买入价）；止盈=2R 或前高压制。</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-container"><table><thead><tr><th>分组</th><th>票</th><th>现价</th><th>买区(成交区)</th><th>触发=买入价</th><th>跌破作废</th><th>止损</th><th>止盈</th><th>RR</th><th>贴跌停</th><th>判定</th><th>买区关系</th></tr></thead><tbody><tr><td>执行池</td><td>中国长城 000066.SZ</td><td>14.17</td><td>13.47~13.74</td><td>13.74</td><td>13.04</td><td>13.05</td><td>15.12</td><td>2.00</td><td></td><td>pass</td><td>回踩 3.0% 到买区才触发</td></tr><tr><td>执行池</td><td>格尔软件 603232.SH</td><td>19.37</td><td>18.41~18.79</td><td>18.79</td><td>17.82</td><td>17.85</td><td>20.67</td><td>2.00</td><td></td><td>pass</td><td>回踩 3.0% 到买区才触发</td></tr><tr><td>执行池</td><td>小熊电器 002959.SZ</td><td>38.45</td><td>36.59~37.14</td><td>36.84</td><td>36.10</td><td>35.40</td><td>39.72</td><td>2.00</td><td></td><td>pass</td><td>回踩 3.4% 到买区才触发</td></tr><tr><td>观察池</td><td>上海贝岭 600171.SH</td><td>21.63</td><td>20.56~20.98</td><td>20.98</td><td>19.90</td><td>19.93</td><td>23.08</td><td>2.00</td><td></td><td>pass</td><td>回踩 3.0% 到买区才触发</td></tr><tr><td>观察池</td><td>三未信安 688489.SH</td><td>49.61</td><td>47.16~48.12</td><td>48.12</td><td>45.64</td><td>44.27</td><td>55.82</td><td>2.00</td><td></td><td>pass</td><td>回踩 3.0% 到买区才触发</td></tr><tr><td>观察池</td><td>东方钽业 000962.SZ</td><td>35.12</td><td>41.25~42.51</td><td>41.25</td><td>40.42</td><td>39.19</td><td>45.37</td><td>2.00</td><td></td><td>pass</td><td>需上破 +17.5% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>云南锗业 002428.SZ</td><td>70.16</td><td>76.04~78.35</td><td>76.04</td><td>74.52</td><td>72.24</td><td>80.84</td><td>1.26</td><td></td><td>pass</td><td>需上破 +8.4% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>株冶集团 600961.SH</td><td>15.33</td><td>18.43~18.99</td><td>18.43</td><td>18.06</td><td>17.51</td><td>20.27</td><td>2.00</td><td></td><td>pass</td><td>需上破 +20.2% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>通宇通讯 002792.SZ</td><td>23.10</td><td>26.53~27.34</td><td>26.53</td><td>26.00</td><td>25.20</td><td>29.19</td><td>2.00</td><td></td><td>pass</td><td>需上破 +14.8% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>武汉凡谷 002194.SZ</td><td>9.10</td><td>9.04~9.48</td><td>9.04</td><td>8.86</td><td>8.71</td><td>9.70</td><td>2.00</td><td></td><td>pass</td><td>买区覆盖现价，按盘中承接执行</td></tr><tr><td>观察池</td><td>浙江世宝 002703.SZ</td><td>15.88</td><td>14.36~14.84</td><td>14.36</td><td>14.07</td><td>13.76</td><td>15.56</td><td>2.00</td><td>⚠️贴跌停</td><td>pass</td><td>回踩 6.5% 到买区才触发</td></tr><tr><td>观察池</td><td>安恒信息 688023.SH</td><td>48.00</td><td>43.45~44.78</td><td>43.45</td><td>42.58</td><td>40.12</td><td>50.11</td><td>2.00</td><td></td><td>pass</td><td>回踩 6.7% 到买区才触发</td></tr><tr><td>观察池</td><td>快意电梯 002774.SZ</td><td>17.10</td><td>14.87~15.82</td><td>14.87</td><td>14.57</td><td>14.27</td><td>16.07</td><td>2.00</td><td>⚠️贴跌停</td><td>pass</td><td>回踩 7.5% 到买区才触发</td></tr><tr><td>观察池</td><td>航天电子 600879.SH</td><td>11.84</td><td>12.65~13.03</td><td>12.65</td><td>12.40</td><td>12.02</td><td>13.91</td><td>2.00</td><td></td><td>pass</td><td>需上破 +6.8% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>摩尔线程 688795.SH</td><td>272.57</td><td>339.94~350.29</td><td>339.94</td><td>333.14</td><td>312.74</td><td>394.34</td><td>2.00</td><td></td><td>pass</td><td>需上破 +24.7% 站上买区才成立（不是现在能买）</td></tr><tr><td>观察池</td><td>万向德农 600371.SH</td><td>13.31</td><td>12.16~12.53</td><td>12.16</td><td>11.92</td><td>11.56</td><td>13.36</td><td>2.00</td><td>⚠️贴跌停</td><td>pass</td><td>回踩 5.9% 到买区才触发</td></tr><tr><td>观察池</td><td>航天电器 002025.SZ</td><td>59.71</td><td>56.51~58.01</td><td>56.51</td><td>55.38</td><td>54.46</td><td>60.61</td><td>2.00</td><td></td><td>pass</td><td>回踩 2.8% 到买区才触发</td></tr><tr><td>B计划</td><td>中国银行 601988.SH</td><td>7.30</td><td>6.98~7.12</td><td>6.98</td><td>6.84</td><td>6.63</td><td>7.57</td><td>1.69</td><td></td><td>pass</td><td>回踩 2.5% 到买区才触发</td></tr><tr><td>B计划</td><td>交通银行 601328.SH</td><td>8.96</td><td>8.25~8.42</td><td>8.25</td><td>8.08</td><td>7.84</td><td>9.07</td><td>2.00</td><td>⚠️贴跌停</td><td>pass</td><td>回踩 6.0% 到买区才触发</td></tr><tr><td>B计划</td><td>电科网安 002268.SZ</td><td>16.91</td><td>13.03~13.43</td><td>13.03</td><td>12.77</td><td>12.59</td><td>13.91</td><td>2.00</td><td>⚠️需连续跌</td><td>pass</td><td>回踩 20.6% 到买区才触发</td></tr><tr><td>B计划</td><td>东方钽业 000962.SZ</td><td>35.12</td><td>41.25~42.51</td><td>41.25</td><td>40.42</td><td>39.19</td><td>45.37</td><td>2.00</td><td></td><td>pass</td><td>需上破 +17.5% 站上买区才成立（不是现在能买）</td></tr></tbody></table></div>
+<h2 id="逐票公式">逐票公式<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#逐票公式" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h2>
+<blockquote>
+<p>buy_eligibility 是 RR 资格而非交易授权；unknown/blocked 不得新买。 D1/引擎差异留审计；合法微调按 D1 三价与实际拟委托价重算。 买区偏离>10%须 derivation_reason；来源不明/证据冲突/显式复核不得新买。 不得借用引擎 RR 代表实际委托价 RR。</p>
+</blockquote>
+<ul>
+<li>000066.SZ: unknown 来源=D1 复核=True 原因=D1_ENGINE_PRICE_REVIEW_REQUIRED</li>
+<li>603232.SH: unknown 来源=D1 复核=True 原因=D1_ENGINE_PRICE_REVIEW_REQUIRED</li>
+<li>002959.SZ: unknown 来源=D1 复核=True 原因=D1_ENGINE_PRICE_REVIEW_REQUIRED</li>
+<li>600171.SH: unknown 来源=engine 复核=False 原因=ENGINE_PRICE_PROVENANCE_MISMATCH</li>
+<li>688489.SH: unknown 来源=engine 复核=False 原因=ENGINE_PRICE_PROVENANCE_MISMATCH</li>
+<li>000962.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>002428.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>600961.SH: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>002792.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>002194.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>002703.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>688023.SH: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>002774.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>600879.SH: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>688795.SH: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>600371.SH: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>002025.SZ: blocked 来源=engine 复核=False 原因=RR_FAIL</li>
+<li>601988.SH: unknown 来源=D1 复核=False 原因=MISSING_OR_INVALID_RR_PRICES</li>
+<li>601328.SH: unknown 来源=D1 复核=False 原因=MISSING_OR_INVALID_RR_PRICES</li>
+<li>002268.SZ: unknown 来源=D1 复核=True 原因=D1_ENGINE_PRICE_REVIEW_REQUIRED</li>
+<li>000962.SZ: unknown 来源=D1 复核=True 原因=D1_ENGINE_PRICE_REVIEW_REQUIRED</li>
+</ul>
+<h3 id="中国长城-000066sz执行池divergence_pullback">中国长城 000066.SZ（执行池｜divergence_pullback）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#中国长城-000066sz执行池divergence_pullback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 13.05（基准: 触发价×(1-5%)=13.05, 熊线×0.99=11.40, MA10×0.99=11.75；动态区间 -3%~-6%，ATR20=4.2%）</li>
+<li><strong>买区</strong> 强势票分歧口径: 以昨收14.17为基准, 买入触发=13.74(昨收×0.97), 成交区=<a href="../../触发价下方2-percent" class="internal internal-link alias" data-slug="触发价下方2-percent">13.47,13.74</a>; 跌破作废线=13.04(昨收×0.92, 不是买入价); 最高接受=昨收×0.995=14.10</li>
+<li><strong>止盈</strong> 2R目标 = 买13.74 + 2×(买入价-止损0.69) = 15.12</li>
+<li><strong>RR</strong> RR=(15.12-13.74)/(13.74-13.05)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 12.75 ｜ 止损距跌停 2.35% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=11.87 ｜ MA50=12.46 ｜ 牛线=11.86 ｜ 熊线=11.52 ｜ 20日高=14.17 ｜ 20日低=10.26</li>
+</ul>
+<h3 id="格尔软件-603232sh执行池divergence_pullback">格尔软件 603232.SH（执行池｜divergence_pullback）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#格尔软件-603232sh执行池divergence_pullback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 17.85（基准: 触发价×(1-5%)=17.85, 熊线×0.99=13.05, MA10×0.99=14.04；动态区间 -3%~-6%，ATR20=4.4%）</li>
+<li><strong>买区</strong> 强势票分歧口径: 以昨收19.37为基准, 买入触发=18.79(昨收×0.97), 成交区=<a href="../../触发价下方2-percent" class="internal internal-link alias" data-slug="触发价下方2-percent">18.41,18.79</a>; 跌破作废线=17.82(昨收×0.92, 不是买入价); 最高接受=昨收×0.995=19.27</li>
+<li><strong>止盈</strong> 2R目标 = 买18.79 + 2×(买入价-止损0.94) = 20.67</li>
+<li><strong>RR</strong> RR=(20.67-18.79)/(18.79-17.85)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 17.43 ｜ 止损距跌停 2.41% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=14.18 ｜ MA50=15.07 ｜ 牛线=14.09 ｜ 熊线=13.18 ｜ 20日高=19.37 ｜ 20日低=11.01</li>
+</ul>
+<h3 id="小熊电器-002959sz执行池vwap_pullback">小熊电器 002959.SZ（执行池｜vwap_pullback）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#小熊电器-002959sz执行池vwap_pullback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=MA20×0.99(破20日线) → 35.40（基准: 触发价×(1-5%)=35.00, MA20×0.99(破20日线)=35.40；动态区间 -4%~-6%，ATR20=6.0%）</li>
+<li><strong>买区</strong> 核心票低吸口径(不看涨停): T-1 均价线 VWAP=36.77（20261204 成交额/成交量）; 买区=[VWAP×0.995=36.59, VWAP×1.01=37.14]; 站回 36.84 才算站住; 止损破 20 日线</li>
+<li><strong>止盈</strong> 2R目标 = 买36.84 + 2×(买入价-止损1.44) = 39.72</li>
+<li><strong>RR</strong> RR=(39.72-36.84)/(36.84-35.40)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 34.61 ｜ 止损距跌停 2.28% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=36.01 ｜ MA50=34.86 ｜ 牛线=36.01 ｜ 熊线=35.77 ｜ 20日高=43.89 ｜ 20日低=31.61</li>
+</ul>
+<h3 id="上海贝岭-600171sh观察池divergence_pullback">上海贝岭 600171.SH（观察池｜divergence_pullback）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#上海贝岭-600171sh观察池divergence_pullback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 19.93（基准: 触发价×(1-5%)=19.93, 熊线×0.99=18.91, MA10×0.99=18.94；动态区间 -3%~-6%，ATR20=3.6%）</li>
+<li><strong>买区</strong> 强势票分歧口径: 以昨收21.63为基准, 买入触发=20.98(昨收×0.97), 成交区=<a href="../../触发价下方2-percent" class="internal internal-link alias" data-slug="触发价下方2-percent">20.56,20.98</a>; 跌破作废线=19.90(昨收×0.92, 不是买入价); 最高接受=昨收×0.995=21.52</li>
+<li><strong>止盈</strong> 2R目标 = 买20.98 + 2×(买入价-止损1.05) = 23.08</li>
+<li><strong>RR</strong> RR=(23.08-20.98)/(20.98-19.93)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 19.47 ｜ 止损距跌停 2.36% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=19.13 ｜ MA50=20.40 ｜ 牛线=19.25 ｜ 熊线=19.10 ｜ 20日高=21.63 ｜ 20日低=17.28</li>
+</ul>
+<h3 id="三未信安-688489sh观察池divergence_pullback">三未信安 688489.SH（观察池｜divergence_pullback）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#三未信安-688489sh观察池divergence_pullback" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-8%) → 44.27（基准: 触发价×(1-8%)=44.27, 熊线×0.99=23.65, MA10×0.99=28.40；动态区间 -4%~-8%，ATR20=4.9%）</li>
+<li><strong>买区</strong> 强势票分歧口径: 以昨收49.61为基准, 买入触发=48.12(昨收×0.97), 成交区=<a href="../../触发价下方2-percent" class="internal internal-link alias" data-slug="触发价下方2-percent">47.16,48.12</a>; 跌破作废线=45.64(昨收×0.92, 不是买入价); 最高接受=昨收×0.995=49.36</li>
+<li><strong>止盈</strong> 2R目标 = 买48.12 + 2×(买入价-止损3.85) = 55.82</li>
+<li><strong>RR</strong> RR=(55.82-48.12)/(48.12-44.27)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 39.69 ｜ 止损距跌停 11.54% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=28.68 ｜ MA50=25.68 ｜ 牛线=27.69 ｜ 熊线=23.89 ｜ 20日高=49.61 ｜ 20日低=19.12</li>
+</ul>
+<h3 id="东方钽业-000962sz观察池trend_pullback_buy">东方钽业 000962.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#东方钽业-000962sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 39.19（基准: 触发价×(1-5%)=39.19, 熊线×0.99=32.93, MA10×0.99=32.65；动态区间 -4%~-6%，ATR20=7.0%）</li>
+<li><strong>买区</strong> 决策线MA50=41.88, 牛线=33.61; 买区=[min(MA50,牛线)×0.99=41.25, MA50×1.01=42.51]; 最高接受=43.36（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买41.25 + 2×(买入价-止损2.06) = 45.37</li>
+<li><strong>RR</strong> RR=(45.37-41.25)/(41.25-39.19)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 31.61 ｜ 止损距跌停 23.98% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=32.98 ｜ MA50=41.88 ｜ 牛线=33.61 ｜ 熊线=33.27 ｜ 20日高=41.86 ｜ 20日低=27.96</li>
+</ul>
+<h3 id="云南锗业-002428sz观察池trend_pullback_buy">云南锗业 002428.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#云南锗业-002428sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 72.24（基准: 触发价×(1-5%)=72.24, 熊线×0.99=68.46, MA10×0.99=68.59；动态区间 -4%~-6%，ATR20=6.9%）</li>
+<li><strong>买区</strong> 决策线MA50=77.19, 牛线=69.99; 买区=[min(MA50,牛线)×0.99=76.04, MA50×1.01=78.35]; 最高接受=79.92（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 20日高点80.84 低于2R目标83.64 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(80.84-76.04)/(76.04-72.24)=1.26 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 63.14 ｜ 止损距跌停 14.41% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=69.29 ｜ MA50=77.19 ｜ 牛线=69.99 ｜ 熊线=69.15 ｜ 20日高=80.84 ｜ 20日低=60.68</li>
+</ul>
+<h3 id="株冶集团-600961sh观察池trend_pullback_buy">株冶集团 600961.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#株冶集团-600961sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 17.51（基准: 触发价×(1-5%)=17.51, 熊线×0.99=15.37, MA10×0.99=14.98；动态区间 -3%~-6%，ATR20=5.5%）</li>
+<li><strong>买区</strong> 决策线MA50=18.71, 牛线=15.47; 买区=[min(MA50,牛线)×0.99=18.43, MA50×1.01=18.99]; 最高接受=19.37（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买18.43 + 2×(买入价-止损0.92) = 20.27</li>
+<li><strong>RR</strong> RR=(20.27-18.43)/(18.43-17.51)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 13.80 ｜ 止损距跌停 26.88% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=15.13 ｜ MA50=18.71 ｜ 牛线=15.47 ｜ 熊线=15.52 ｜ 20日高=18.34 ｜ 20日低=13.68</li>
+</ul>
+<h3 id="通宇通讯-002792sz观察池trend_pullback_buy">通宇通讯 002792.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#通宇通讯-002792sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 25.20（基准: 触发价×(1-5%)=25.20, 熊线×0.99=23.06, MA10×0.99=22.65；动态区间 -5%~-6%，ATR20=7.9%）</li>
+<li><strong>买区</strong> 决策线MA50=26.94, 牛线=23.32; 买区=[min(MA50,牛线)×0.99=26.53, MA50×1.01=27.34]; 最高接受=27.89（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买26.53 + 2×(买入价-止损1.33) = 29.19</li>
+<li><strong>RR</strong> RR=(29.19-26.53)/(26.53-25.20)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 20.79 ｜ 止损距跌停 21.21% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=22.88 ｜ MA50=26.94 ｜ 牛线=23.32 ｜ 熊线=23.29 ｜ 20日高=29.47 ｜ 20日低=19.63</li>
+</ul>
+<h3 id="武汉凡谷-002194sz观察池trend_pullback_buy">武汉凡谷 002194.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#武汉凡谷-002194sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-3.6%)（结构位过近→强制下移） → 8.71（基准: 触发价×(1-5%)=8.59, 熊线×0.99=8.94；动态区间 -4%~-6%，ATR20=6.0%）</li>
+<li><strong>买区</strong> 决策线MA50=9.39, 牛线=9.13; 买区=[min(MA50,牛线)×0.99=9.04, MA50×1.01=9.48]; 最高接受=9.67</li>
+<li><strong>止盈</strong> 2R目标 = 买9.04 + 2×(买入价-止损0.33) = 9.70</li>
+<li><strong>RR</strong> RR=(9.70-9.04)/(9.04-8.71)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 8.19 ｜ 止损距跌停 6.35% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=9.19 ｜ MA50=9.39 ｜ 牛线=9.13 ｜ 熊线=9.03 ｜ 20日高=10.18 ｜ 20日低=7.73</li>
+</ul>
+<h3 id="浙江世宝-002703sz观察池trend_pullback_buy">浙江世宝 002703.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#浙江世宝-002703sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-4.2%)（结构位过近→强制下移） → 13.76（基准: 触发价×(1-5%)=13.64, 熊线×0.99=14.08, MA10×0.99=14.30；动态区间 -4%~-6%，ATR20=6.9%）</li>
+<li><strong>买区</strong> 决策线MA50=14.70, 牛线=14.50; 买区=[min(MA50,牛线)×0.99=14.36, MA50×1.01=14.84]; 最高接受=15.14</li>
+<li><strong>止盈</strong> 2R目标 = 买14.36 + 2×(买入价-止损0.60) = 15.56</li>
+<li><strong>RR</strong> RR=(15.56-14.36)/(14.36-13.76)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 14.29 ｜ 止损距跌停 -3.71% ｜ ⚠️ 止损贴跌停：封死时当日不可成交，次日竞价/开盘无条件走；是否参与按热度/封单判断（跌停也可能是暴力洗盘）</li>
+<li><strong>技术位</strong> MA10=14.45 ｜ MA50=14.70 ｜ 牛线=14.50 ｜ 熊线=14.22 ｜ 20日高=17.88 ｜ 20日低=12.35</li>
+</ul>
+<h3 id="安恒信息-688023sh观察池trend_pullback_buy">安恒信息 688023.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#安恒信息-688023sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=MA10×0.99 → 40.12（基准: 触发价×(1-8%)=39.97, 熊线×0.99=38.35, MA10×0.99=40.12；动态区间 -4%~-8%，ATR20=6.5%）</li>
+<li><strong>买区</strong> 决策线MA50=44.12, 牛线=40.57; 买区=[min(MA50,牛线)×0.99=43.45, MA50×1.01=44.78]; 最高接受=45.68（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买43.45 + 2×(买入价-止损3.33) = 50.11</li>
+<li><strong>RR</strong> RR=(50.11-43.45)/(43.45-40.12)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 38.40 ｜ 止损距跌停 4.48% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=40.52 ｜ MA50=44.12 ｜ 牛线=40.57 ｜ 熊线=38.73 ｜ 20日高=54.98 ｜ 20日低=33.00</li>
+</ul>
+<h3 id="快意电梯-002774sz观察池trend_pullback_buy">快意电梯 002774.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#快意电梯-002774sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-4.0%)（结构位过近→强制下移） → 14.27（基准: 触发价×(1-5%)=14.13, 熊线×0.99=14.41；动态区间 -4%~-6%，ATR20=6.7%）</li>
+<li><strong>买区</strong> 决策线MA50=15.67, 牛线=15.02; 买区=[min(MA50,牛线)×0.99=14.87, MA50×1.01=15.82]; 最高接受=16.14</li>
+<li><strong>止盈</strong> 2R目标 = 买14.87 + 2×(买入价-止损0.60) = 16.07</li>
+<li><strong>RR</strong> RR=(16.07-14.87)/(14.87-14.27)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 15.39 ｜ 止损距跌停 -7.28% ｜ ⚠️ 止损贴跌停：封死时当日不可成交，次日竞价/开盘无条件走；是否参与按热度/封单判断（跌停也可能是暴力洗盘）；⚠️ 买区下沿低于今日跌停 → 需连续下跌才触发，单日不可达（不是买点错，是买区太深）</li>
+<li><strong>技术位</strong> MA10=15.25 ｜ MA50=15.67 ｜ 牛线=15.02 ｜ 熊线=14.56 ｜ 20日高=17.30 ｜ 20日低=12.32</li>
+</ul>
+<h3 id="航天电子-600879sh观察池trend_pullback_buy">航天电子 600879.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#航天电子-600879sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 12.02（基准: 触发价×(1-5%)=12.02, 熊线×0.99=11.74, MA10×0.99=11.52；动态区间 -3%~-6%，ATR20=5.8%）</li>
+<li><strong>买区</strong> 决策线MA50=12.84, 牛线=11.83; 买区=[min(MA50,牛线)×0.99=12.65, MA50×1.01=13.03]; 最高接受=13.29（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买12.65 + 2×(买入价-止损0.63) = 13.91</li>
+<li><strong>RR</strong> RR=(13.91-12.65)/(12.65-12.02)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 10.66 ｜ 止损距跌停 12.76% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=11.63 ｜ MA50=12.84 ｜ 牛线=11.83 ｜ 熊线=11.86 ｜ 20日高=14.29 ｜ 20日低=10.53</li>
+</ul>
+<h3 id="摩尔线程-688795sh观察池trend_pullback_buy">摩尔线程 688795.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#摩尔线程-688795sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-8%) → 312.74（基准: 触发价×(1-8%)=312.74, 熊线×0.99=301.93, MA10×0.99=287.72；动态区间 -7%~-8%，ATR20=11.4%）</li>
+<li><strong>买区</strong> 决策线MA50=345.12, 牛线=300.73; 买区=[min(MA50,牛线)×0.99=339.94, MA50×1.01=350.29]; 最高接受=357.30（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买339.94 + 2×(买入价-止损27.20) = 394.34</li>
+<li><strong>RR</strong> RR=(394.34-339.94)/(339.94-312.74)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 218.06 ｜ 止损距跌停 43.42% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=290.63 ｜ MA50=345.12 ｜ 牛线=300.73 ｜ 熊线=304.98 ｜ 20日高=406.33 ｜ 20日低=253.00</li>
+</ul>
+<h3 id="万向德农-600371sh观察池trend_pullback_buy">万向德农 600371.SH（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#万向德农-600371sh观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5.0%)（结构位过近→强制下移） → 11.56（基准: 触发价×(1-5%)=11.55, 熊线×0.99=11.39, MA10×0.99=11.94；动态区间 -5%~-6%，ATR20=8.3%）</li>
+<li><strong>买区</strong> 决策线MA50=12.35, 牛线=11.75; 买区=[min(MA50,牛线)×0.99=12.16, MA50×1.01=12.53]; 最高接受=12.78（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买12.16 + 2×(买入价-止损0.60) = 13.36</li>
+<li><strong>RR</strong> RR=(13.36-12.16)/(12.16-11.56)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 11.98 ｜ 止损距跌停 -3.51% ｜ ⚠️ 止损贴跌停：封死时当日不可成交，次日竞价/开盘无条件走；是否参与按热度/封单判断（跌停也可能是暴力洗盘）</li>
+<li><strong>技术位</strong> MA10=12.06 ｜ MA50=12.35 ｜ 牛线=11.75 ｜ 熊线=11.51 ｜ 20日高=13.69 ｜ 20日低=9.20</li>
+</ul>
+<h3 id="航天电器-002025sz观察池trend_pullback_buy">航天电器 002025.SZ（观察池｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#航天电器-002025sz观察池trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-3.6%)（结构位过近→强制下移） → 54.46（基准: 触发价×(1-5%)=53.68, 熊线×0.99=55.11, MA10×0.99=56.06；动态区间 -4%~-6%，ATR20=6.0%）</li>
+<li><strong>买区</strong> 决策线MA50=57.44, 牛线=57.08; 买区=[min(MA50,牛线)×0.99=56.51, MA50×1.01=58.01]; 最高接受=59.17</li>
+<li><strong>止盈</strong> 2R目标 = 买56.51 + 2×(买入价-止损2.05) = 60.61</li>
+<li><strong>RR</strong> RR=(60.61-56.51)/(56.51-54.46)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 53.74 ｜ 止损距跌停 1.34% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=56.63 ｜ MA50=57.44 ｜ 牛线=57.08 ｜ 熊线=55.67 ｜ 20日高=64.16 ｜ 20日低=49.60</li>
+</ul>
+<h3 id="中国银行-601988shb计划trend_pullback_buy">中国银行 601988.SH（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#中国银行-601988shb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 6.63（基准: 触发价×(1-5%)=6.63；动态区间 -3%~-6%，ATR20=2.6%）</li>
+<li><strong>买区</strong> 决策线MA50=7.05, 牛线=7.30; 买区=[min(MA50,牛线)×0.99=6.98, MA50×1.01=7.12]; 最高接受=7.26</li>
+<li><strong>止盈</strong> 20日高点7.57 低于2R目标7.68 且高于买价5%以上 → 取前高作第一压力位</li>
+<li><strong>RR</strong> RR=(7.57-6.98)/(6.98-6.63)=1.69 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 6.57 ｜ 止损距跌停 0.91% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=7.35 ｜ MA50=7.05 ｜ 牛线=7.30 ｜ 熊线=7.30 ｜ 20日高=7.57 ｜ 20日低=6.74</li>
+</ul>
+<h3 id="交通银行-601328shb计划trend_pullback_buy">交通银行 601328.SH（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#交通银行-601328shb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 7.84（基准: 触发价×(1-5%)=7.84；动态区间 -3%~-6%，ATR20=2.7%）</li>
+<li><strong>买区</strong> 决策线MA50=8.33, 牛线=8.88; 买区=[min(MA50,牛线)×0.99=8.25, MA50×1.01=8.42]; 最高接受=8.59</li>
+<li><strong>止盈</strong> 2R目标 = 买8.25 + 2×(买入价-止损0.41) = 9.07</li>
+<li><strong>RR</strong> RR=(9.07-8.25)/(8.25-7.84)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 8.06 ｜ 止损距跌停 -2.73% ｜ ⚠️ 止损贴跌停：封死时当日不可成交，次日竞价/开盘无条件走；是否参与按热度/封单判断（跌停也可能是暴力洗盘）</li>
+<li><strong>技术位</strong> MA10=8.97 ｜ MA50=8.33 ｜ 牛线=8.88 ｜ 熊线=8.84 ｜ 20日高=9.34 ｜ 20日低=8.20</li>
+</ul>
+<h3 id="电科网安-002268szb计划trend_pullback_buy">电科网安 002268.SZ（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#电科网安-002268szb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=熊线×0.99 → 12.59（基准: 触发价×(1-5%)=12.38, 熊线×0.99=12.59；动态区间 -3%~-6%，ATR20=3.8%）</li>
+<li><strong>买区</strong> 决策线MA50=13.97 距现价16.91达16.1%(不可达) → 退用MA10=13.16: 买区=[MA10×0.99=13.03, MA10×1.02=13.43]</li>
+<li><strong>止盈</strong> 2R目标 = 买13.03 + 2×(买入价-止损0.44) = 13.91</li>
+<li><strong>RR</strong> RR=(13.91-13.03)/(13.03-12.59)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 15.22 ｜ 止损距跌停 -17.28% ｜ 止损在跌停上方，可正常成交；⚠️ 买区下沿低于今日跌停 → 需连续下跌才触发，单日不可达（不是买点错，是买区太深）</li>
+<li><strong>技术位</strong> MA10=13.16 ｜ MA50=13.97 ｜ 牛线=13.22 ｜ 熊线=12.72 ｜ 20日高=16.91 ｜ 20日低=11.13</li>
+</ul>
+<h3 id="东方钽业-000962szb计划trend_pullback_buy">东方钽业 000962.SZ（B计划｜trend_pullback_buy）<a role="anchor" aria-hidden="true" tabindex="-1" data-no-popover="true" href="#东方钽业-000962szb计划trend_pullback_buy" class="internal internal-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg></a></h3>
+<ul>
+<li><strong>止损</strong> 止损=触发价×(1-5%) → 39.19（基准: 触发价×(1-5%)=39.19, 熊线×0.99=32.93, MA10×0.99=32.65；动态区间 -4%~-6%，ATR20=7.0%）</li>
+<li><strong>买区</strong> 决策线MA50=41.88, 牛线=33.61; 买区=[min(MA50,牛线)×0.99=41.25, MA50×1.01=42.51]; 最高接受=43.36（原始[MA50/牛线]区间过宽已收窄至基准线±1.5%）</li>
+<li><strong>止盈</strong> 2R目标 = 买41.25 + 2×(买入价-止损2.06) = 45.37</li>
+<li><strong>RR</strong> RR=(45.37-41.25)/(41.25-39.19)=2.0 → <code>pass</code></li>
+<li><strong>跌停可成交性</strong> 今日跌停 31.61 ｜ 止损距跌停 23.98% ｜ 止损在跌停上方，可正常成交</li>
+<li><strong>技术位</strong> MA10=32.98 ｜ MA50=41.88 ｜ 牛线=33.61 ｜ 熊线=33.27 ｜ 20日高=41.86 ｜ 20日低=27.96</li>
+</ul></div></article><hr/><div class="page-footer"></div></div><div class="right sidebar"><div class="graph"><h3>关系图谱</h3><div class="graph-outer"><div class="graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:1,&quot;scale&quot;:1.1,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.3,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:false,&quot;enableRadial&quot;:false}"></div><button class="global-graph-icon" aria-label="Global Graph"><svg version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px" y="0px" viewBox="0 0 55 55" fill="currentColor" xml:space="preserve"><path d="M49,0c-3.309,0-6,2.691-6,6c0,1.035,0.263,2.009,0.726,2.86l-9.829,9.829C32.542,17.634,30.846,17,29,17
+                s-3.542,0.634-4.898,1.688l-7.669-7.669C16.785,10.424,17,9.74,17,9c0-2.206-1.794-4-4-4S9,6.794,9,9s1.794,4,4,4
+                c0.74,0,1.424-0.215,2.019-0.567l7.669,7.669C21.634,21.458,21,23.154,21,25s0.634,3.542,1.688,4.897L10.024,42.562
+                C8.958,41.595,7.549,41,6,41c-3.309,0-6,2.691-6,6s2.691,6,6,6s6-2.691,6-6c0-1.035-0.263-2.009-0.726-2.86l12.829-12.829
+                c1.106,0.86,2.44,1.436,3.898,1.619v10.16c-2.833,0.478-5,2.942-5,5.91c0,3.309,2.691,6,6,6s6-2.691,6-6c0-2.967-2.167-5.431-5-5.91
+                v-10.16c1.458-0.183,2.792-0.759,3.898-1.619l7.669,7.669C41.215,39.576,41,40.26,41,41c0,2.206,1.794,4,4,4s4-1.794,4-4
+                s-1.794-4-4-4c-0.74,0-1.424,0.215-2.019,0.567l-7.669-7.669C36.366,28.542,37,26.846,37,25s-0.634-3.542-1.688-4.897l9.665-9.665
+                C46.042,11.405,47.451,12,49,12c3.309,0,6-2.691,6-6S52.309,0,49,0z M11,9c0-1.103,0.897-2,2-2s2,0.897,2,2s-0.897,2-2,2
+                S11,10.103,11,9z M6,51c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S8.206,51,6,51z M33,49c0,2.206-1.794,4-4,4s-4-1.794-4-4
+                s1.794-4,4-4S33,46.794,33,49z M29,31c-3.309,0-6-2.691-6-6s2.691-6,6-6s6,2.691,6,6S32.309,31,29,31z M47,41c0,1.103-0.897,2-2,2
+                s-2-0.897-2-2s0.897-2,2-2S47,39.897,47,41z M49,10c-2.206,0-4-1.794-4-4s1.794-4,4-4s4,1.794,4,4S51.206,10,49,10z"></path></svg></button></div><div class="global-graph-outer"><div class="global-graph-container" data-cfg="{&quot;drag&quot;:true,&quot;zoom&quot;:true,&quot;depth&quot;:-1,&quot;scale&quot;:0.9,&quot;repelForce&quot;:0.5,&quot;centerForce&quot;:0.2,&quot;linkDistance&quot;:30,&quot;fontSize&quot;:0.6,&quot;opacityScale&quot;:1,&quot;showTags&quot;:true,&quot;removeTags&quot;:[],&quot;focusOnHover&quot;:true,&quot;enableRadial&quot;:true}"></div></div></div><div class="toc"><button type="button" class="toc-header" aria-controls="toc-1142" aria-expanded="true"><h3>目录</h3><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="fold"><polyline points="6 9 12 15 18 9"></polyline></svg></button><ul id="list-0" class="toc-content overflow"><li class="depth-0"><a href="#20261207-价位推导明细规则引擎非模型拍价" data-for="20261207-价位推导明细规则引擎非模型拍价">20261207 价位推导明细（规则引擎，非模型拍价）</a></li><li class="depth-1"><a href="#逐票公式" data-for="逐票公式">逐票公式</a></li><li class="depth-2"><a href="#中国长城-000066sz执行池divergence_pullback" data-for="中国长城-000066sz执行池divergence_pullback">中国长城 000066.SZ（执行池｜divergence_pullback）</a></li><li class="depth-2"><a href="#格尔软件-603232sh执行池divergence_pullback" data-for="格尔软件-603232sh执行池divergence_pullback">格尔软件 603232.SH（执行池｜divergence_pullback）</a></li><li class="depth-2"><a href="#小熊电器-002959sz执行池vwap_pullback" data-for="小熊电器-002959sz执行池vwap_pullback">小熊电器 002959.SZ（执行池｜vwap_pullback）</a></li><li class="depth-2"><a href="#上海贝岭-600171sh观察池divergence_pullback" data-for="上海贝岭-600171sh观察池divergence_pullback">上海贝岭 600171.SH（观察池｜divergence_pullback）</a></li><li class="depth-2"><a href="#三未信安-688489sh观察池divergence_pullback" data-for="三未信安-688489sh观察池divergence_pullback">三未信安 688489.SH（观察池｜divergence_pullback）</a></li><li class="depth-2"><a href="#东方钽业-000962sz观察池trend_pullback_buy" data-for="东方钽业-000962sz观察池trend_pullback_buy">东方钽业 000962.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#云南锗业-002428sz观察池trend_pullback_buy" data-for="云南锗业-002428sz观察池trend_pullback_buy">云南锗业 002428.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#株冶集团-600961sh观察池trend_pullback_buy" data-for="株冶集团-600961sh观察池trend_pullback_buy">株冶集团 600961.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#通宇通讯-002792sz观察池trend_pullback_buy" data-for="通宇通讯-002792sz观察池trend_pullback_buy">通宇通讯 002792.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#武汉凡谷-002194sz观察池trend_pullback_buy" data-for="武汉凡谷-002194sz观察池trend_pullback_buy">武汉凡谷 002194.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#浙江世宝-002703sz观察池trend_pullback_buy" data-for="浙江世宝-002703sz观察池trend_pullback_buy">浙江世宝 002703.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#安恒信息-688023sh观察池trend_pullback_buy" data-for="安恒信息-688023sh观察池trend_pullback_buy">安恒信息 688023.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#快意电梯-002774sz观察池trend_pullback_buy" data-for="快意电梯-002774sz观察池trend_pullback_buy">快意电梯 002774.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#航天电子-600879sh观察池trend_pullback_buy" data-for="航天电子-600879sh观察池trend_pullback_buy">航天电子 600879.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#摩尔线程-688795sh观察池trend_pullback_buy" data-for="摩尔线程-688795sh观察池trend_pullback_buy">摩尔线程 688795.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#万向德农-600371sh观察池trend_pullback_buy" data-for="万向德农-600371sh观察池trend_pullback_buy">万向德农 600371.SH（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#航天电器-002025sz观察池trend_pullback_buy" data-for="航天电器-002025sz观察池trend_pullback_buy">航天电器 002025.SZ（观察池｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#中国银行-601988shb计划trend_pullback_buy" data-for="中国银行-601988shb计划trend_pullback_buy">中国银行 601988.SH（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#交通银行-601328shb计划trend_pullback_buy" data-for="交通银行-601328shb计划trend_pullback_buy">交通银行 601328.SH（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#电科网安-002268szb计划trend_pullback_buy" data-for="电科网安-002268szb计划trend_pullback_buy">电科网安 002268.SZ（B计划｜trend_pullback_buy）</a></li><li class="depth-2"><a href="#东方钽业-000962szb计划trend_pullback_buy" data-for="东方钽业-000962szb计划trend_pullback_buy">东方钽业 000962.SZ（B计划｜trend_pullback_buy）</a></li><li class="overflow-end"></li></ul></div><div class="backlinks"><h3>反向链接</h3><ul id="list-0" class="overflow"><li><a href="../../未命名.base" class="internal">未命名</a></li><li class="overflow-end"></li></ul></div></div><footer class><p>Created with <a href="https://quartz.jzhao.xyz/">Quartz v5.0.0</a> © 2026</p><ul><li><a href="https://github.com/jackyzha0/quartz">GitHub</a></li><li><a href="https://discord.gg/cRFFHYye7t">Discord Community</a></li></ul></footer></div></div></body><script src="../../static/resource-after-e13fffa1.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-8b336f9a.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-baba652b.js" type="application/javascript" data-persist="true"></script><script src="../../static/resource-after-509bcb48.js" type="module" data-persist="true"></script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="../../postscript-171b89dc.js" type="module" data-persist="true"></script></html>
