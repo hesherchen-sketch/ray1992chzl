@@ -1,0 +1,1 @@
+{"version":1,"site":"沧海巨浪","cipher":"AES-256-GCM","kdf":{"name":"PBKDF2","hash":"SHA-256","iterations":600000,"salt":"AGV7gM64Uyd053FqdYcisg=="},"verifier":{"iv":"dUcTyk7inJDET+be","ct":"idETWwS9ht4za3rGP5lI/Bcv7Lo0","tag":"DPBoTy9kEyaVNx0EpVyDhA=="}}
