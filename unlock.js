@@ -91,6 +91,195 @@
     }
   }
 
+  // ── gzip 解压：现代浏览器用原生 DecompressionStream；老 Safari (<16.4) 走纯 JS inflate ──
+  var LEN_BASE = [
+    3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131,
+    163, 195, 227, 258,
+  ]
+  var LEN_EXT = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0]
+  var DIST_BASE = [
+    1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537,
+    2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577,
+  ]
+  var DIST_EXT = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13]
+  var CL_ORDER = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15]
+
+  function jsInflateRaw(src, start) {
+    var pos = start
+    var bitbuf = 0
+    var bitcnt = 0
+    var out = new Uint8Array(1 << 16)
+    var outLen = 0
+
+    function ensure(n) {
+      if (outLen + n <= out.length) return
+      var nb = new Uint8Array(Math.max(out.length * 2, outLen + n))
+      nb.set(out.subarray(0, outLen))
+      out = nb
+    }
+    function bits(n) {
+      while (bitcnt < n) {
+        if (pos >= src.length) throw new Error("inflate eof")
+        bitbuf |= src[pos++] << bitcnt
+        bitcnt += 8
+      }
+      var v = bitbuf & ((1 << n) - 1)
+      bitbuf >>>= n
+      bitcnt -= n
+      return v
+    }
+    function buildTree(lens, num) {
+      var MAX = 15
+      var count = new Int32Array(MAX + 1)
+      for (var i = 0; i < num; i++) count[lens[i]]++
+      count[0] = 0
+      var offs = new Int32Array(MAX + 1)
+      var total = 0
+      for (var l = 1; l <= MAX; l++) {
+        offs[l] = total
+        total += count[l]
+      }
+      var symbols = new Int32Array(total)
+      for (var j = 0; j < num; j++) {
+        var len = lens[j]
+        if (len) symbols[offs[len]++] = j
+      }
+      return { count: count, symbols: symbols, max: MAX }
+    }
+    function decode(tree) {
+      var code = 0
+      var first = 0
+      var index = 0
+      for (var len = 1; len <= tree.max; len++) {
+        code |= bits(1)
+        var count = tree.count[len]
+        if (code - first < count) return tree.symbols[index + (code - first)]
+        index += count
+        first = (first + count) << 1
+        code <<= 1
+      }
+      throw new Error("inflate bad code")
+    }
+    var fixedLit = null
+    var fixedDist = null
+    function getFixed() {
+      if (!fixedLit) {
+        var lit = new Uint8Array(288)
+        for (var i = 0; i < 144; i++) lit[i] = 8
+        for (var i2 = 144; i2 < 256; i2++) lit[i2] = 9
+        for (var i3 = 256; i3 < 280; i3++) lit[i3] = 7
+        for (var i4 = 280; i4 < 288; i4++) lit[i4] = 8
+        fixedLit = buildTree(lit, 288)
+        var dist = new Uint8Array(30)
+        for (var d = 0; d < 30; d++) dist[d] = 5
+        fixedDist = buildTree(dist, 30)
+      }
+    }
+
+    var last = 0
+    do {
+      last = bits(1)
+      var type = bits(2)
+      if (type === 0) {
+        bitbuf = 0
+        bitcnt = 0
+        var len = src[pos] | (src[pos + 1] << 8)
+        pos += 4
+        ensure(len)
+        out.set(src.subarray(pos, pos + len), outLen)
+        outLen += len
+        pos += len
+        continue
+      }
+      var litTree
+      var distTree
+      if (type === 1) {
+        getFixed()
+        litTree = fixedLit
+        distTree = fixedDist
+      } else if (type === 2) {
+        var hlit = bits(5) + 257
+        var hdist = bits(5) + 1
+        var hclen = bits(4) + 4
+        var clLens = new Uint8Array(19)
+        for (var c = 0; c < hclen; c++) clLens[CL_ORDER[c]] = bits(3)
+        var clTree = buildTree(clLens, 19)
+        var total = hlit + hdist
+        var lens = new Uint8Array(total)
+        var idx = 0
+        while (idx < total) {
+          var sym = decode(clTree)
+          if (sym < 16) {
+            lens[idx++] = sym
+          } else if (sym === 16) {
+            var rep = bits(2) + 3
+            var prev = lens[idx - 1]
+            while (rep-- > 0) lens[idx++] = prev
+          } else if (sym === 17) {
+            var rep2 = bits(3) + 3
+            while (rep2-- > 0) lens[idx++] = 0
+          } else {
+            var rep3 = bits(7) + 11
+            while (rep3-- > 0) lens[idx++] = 0
+          }
+        }
+        litTree = buildTree(lens, hlit)
+        distTree = buildTree(lens.subarray(hlit), hdist)
+      } else {
+        throw new Error("inflate bad block")
+      }
+      for (;;) {
+        var s = decode(litTree)
+        if (s < 256) {
+          ensure(1)
+          out[outLen++] = s
+        } else if (s === 256) {
+          break
+        } else {
+          var li = s - 257
+          var copyLen = LEN_BASE[li] + bits(LEN_EXT[li])
+          var ds = decode(distTree)
+          var dist = DIST_BASE[ds] + bits(DIST_EXT[ds])
+          ensure(copyLen)
+          for (var k = 0; k < copyLen; k++) {
+            out[outLen] = out[outLen - dist]
+            outLen++
+          }
+        }
+      }
+    } while (!last)
+    return out.subarray(0, outLen)
+  }
+
+  function jsGunzip(u8) {
+    if (!(u8[0] === 0x1f && u8[1] === 0x8b && u8[2] === 8)) throw new Error("not gzip")
+    var flg = u8[3]
+    var p = 10
+    if (flg & 4) {
+      var xlen = u8[p] | (u8[p + 1] << 8)
+      p += 2 + xlen
+    }
+    if (flg & 8) {
+      while (u8[p] !== 0) p++
+      p++
+    }
+    if (flg & 16) {
+      while (u8[p] !== 0) p++
+      p++
+    }
+    if (flg & 2) p += 2
+    return jsInflateRaw(u8, p)
+  }
+
+  async function gunzipBytes(pt) {
+    if (typeof DecompressionStream !== "undefined") {
+      var ds = new DecompressionStream("gzip")
+      var decompressed = await new Response(new Blob([pt]).stream().pipeThrough(ds)).arrayBuffer()
+      return new Uint8Array(decompressed)
+    }
+    return jsGunzip(new Uint8Array(pt))
+  }
+
   async function decryptSealedBlob(bundle, rel, buf) {
     var u8 = buf instanceof Uint8Array ? buf : new Uint8Array(buf)
     if (u8.length < 8 + 2 + 12 + 16) throw new Error("blob too short")
@@ -110,11 +299,7 @@
       bundle.aes,
       body,
     )
-    if (flags & 1) {
-      var ds = new DecompressionStream("gzip")
-      var decompressed = await new Response(new Blob([pt]).stream().pipeThrough(ds)).arrayBuffer()
-      return new Uint8Array(decompressed)
-    }
+    if (flags & 1) return await gunzipBytes(pt)
     return new Uint8Array(pt)
   }
 
@@ -158,6 +343,7 @@
     hmacBlobId: hmacBlobId,
     verifyBundle: verifyBundle,
     decryptSealedBlob: decryptSealedBlob,
+    jsGunzip: jsGunzip,
     mimeFor: mimeFor,
   })
 
@@ -193,7 +379,7 @@
   }
 
   async function ensureController() {
-    if (!("serviceWorker" in navigator)) throw new Error("当前浏览器不支持 Service Worker")
+    if (!supportsServiceWorker()) throw new Error("当前浏览器不支持 Service Worker")
     var reg = await navigator.serviceWorker.register(new URL("sw.js", baseUrl).href, {
       scope: basePath,
     })
@@ -261,9 +447,68 @@
     return ok
   }
 
+  function supportsServiceWorker() {
+    return (
+      typeof navigator !== "undefined" &&
+      !!navigator.serviceWorker &&
+      typeof navigator.serviceWorker.register === "function" &&
+      !!window.isSecureContext
+    )
+  }
+
+  // 微信/QQ 等内置浏览器、老 WebView 不支持 Service Worker → 整个站没法本地解密。
+  // 不要留用户在密码页上打转，直接给「用系统浏览器打开」的指引。
+  function showCompat(reason) {
+    var form = document.getElementById("lock-ui")
+    var compat = document.getElementById("compat")
+    if (form) form.style.display = "none"
+    if (!compat) {
+      compat = document.createElement("div")
+      compat.id = "compat"
+      compat.className = "card"
+      compat.innerHTML =
+        '<h1>沧海巨浪</h1><p class="sub">请用系统浏览器打开</p>' +
+        '<p class="msg" id="compat-why"></p>' +
+        '<p class="hint">微信 / QQ 等内置浏览器不支持本地解密。点右上角 ⋯ → 在浏览器中打开（Safari / Chrome），或复制链接到浏览器。</p>' +
+        '<p class="hint" id="compat-url" style="color:#a9a9b2;word-break:break-all"></p>' +
+        '<button type="button" id="compat-copy">复制链接</button>'
+      document.body.appendChild(compat)
+    }
+    compat.hidden = false
+    var why = document.getElementById("compat-why")
+    if (why) why.textContent = reason ? "原因：" + reason : ""
+    var url = baseUrl.href
+    var urlEl = document.getElementById("compat-url")
+    if (urlEl) urlEl.textContent = url
+    var copyBtn = document.getElementById("compat-copy")
+    if (copyBtn) {
+      copyBtn.onclick = function () {
+        var done = function () {
+          copyBtn.textContent = "已复制"
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(done, function () {})
+        } else {
+          var ta = document.createElement("textarea")
+          ta.value = url
+          document.body.appendChild(ta)
+          ta.select()
+          try {
+            document.execCommand("copy")
+            done()
+          } catch (e) {}
+          document.body.removeChild(ta)
+        }
+      }
+    }
+  }
+
   async function boot() {
     var form = document.getElementById("lock-ui")
     if (!form) return
+    if (!supportsServiceWorker()) {
+      return showCompat("当前浏览器不支持 Service Worker")
+    }
     var input = document.getElementById("pw")
     var btn = document.getElementById("go")
     var msg = document.getElementById("msg")
@@ -319,7 +564,9 @@
         }
       } catch (e) {
         busy(false)
-        setMsg("解锁失败：" + (e && e.message ? e.message : "unknown"), false)
+        var emsg = e && e.message ? e.message : "unknown"
+        if (/worker/i.test(emsg)) return showCompat(emsg)
+        setMsg("解锁失败：" + emsg, false)
       }
     })
 
